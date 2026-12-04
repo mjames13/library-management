@@ -3,110 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shelfwise | Home</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Library Management - Home</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="logo">Shelf<span>wise</span></a>
-      <button class="menu-btn" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="books.html">Library</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
+  <nav>
+    <div class="logo">My Library</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
   </nav>
 
-  <main>
-    <!-- hero -->
-    <header class="hero">
-      <div class="container">
-        <h1>Keep every book <span class="typed"></span></h1>
-        <p>Shelfwise is a simple library management system. Add books, issue them to readers, track due dates and see what's on the shelf in one place.</p>
-        <div class="hero-buttons">
-          <a href="books.html" class="btn">Open the Library</a>
-          <a href="about.html" class="btn btn-outline">About the Project</a>
-        </div>
-        <div class="book-stack">
-          <div></div><div></div><div></div><div></div><div></div><div></div>
-        </div>
-      </div>
-    </header>
+  <div class="content">
 
-    <!-- stats -->
-    <section>
-      <div class="container">
-        <h2 class="section-title reveal">The Library Right Now</h2>
-        <p class="section-sub reveal">Live numbers from the catalog</p>
-        <div class="stats reveal" id="homeStats">
-          <div class="stat"><div class="num" id="statTotal">0</div><div class="label">Total books</div></div>
-          <div class="stat"><div class="num" id="statAvailable">0</div><div class="label">On the shelf</div></div>
-          <div class="stat"><div class="num" id="statBorrowed">0</div><div class="label">Borrowed</div></div>
-          <div class="stat"><div class="num" id="statOverdue">0</div><div class="label">Overdue</div></div>
-        </div>
-      </div>
-    </section>
+    <div class="welcome">
+      <h1>Keep your books <span id="typing"></span></h1>
+      <p>A simple library management system to add books, lend them out and keep track of when they are due back.</p>
+      <a href="books.html" class="btn">Go to Books</a>
+    </div>
 
-    <!-- features -->
-    <section class="alt-bg">
-      <div class="container">
-        <h2 class="section-title reveal">What You Can Do</h2>
-        <p class="section-sub reveal">Everything a small library needs, nothing it doesn't</p>
-        <div class="features">
-          <div class="card reveal">
-            <div class="icon">📚</div>
-            <h3>Manage the Catalog</h3>
-            <p>Add, edit and remove books. Covers load automatically from the ISBN.</p>
-          </div>
-          <div class="card reveal">
-            <div class="icon">🔎</div>
-            <h3>Search &amp; Filter</h3>
-            <p>Find a book by title, author or ISBN, and filter by genre or status.</p>
-          </div>
-          <div class="card reveal">
-            <div class="icon">📖</div>
-            <h3>Issue &amp; Return</h3>
-            <p>Lend a book to a reader with a due date, and mark it returned in one click.</p>
-          </div>
-          <div class="card reveal">
-            <div class="icon">⏰</div>
-            <h3>Overdue Alerts</h3>
-            <p>Books past their due date get flagged so nothing goes missing.</p>
-          </div>
-          <div class="card reveal">
-            <div class="icon">🌐</div>
-            <h3>Online Lookup</h3>
-            <p>Type a title and pull the details from the Open Library API.</p>
-          </div>
-          <div class="card reveal">
-            <div class="icon">📱</div>
-            <h3>Works Anywhere</h3>
-            <p>Responsive layout for phone, tablet and desktop, with grid and list views.</p>
-          </div>
-        </div>
+    <h2>Library Summary</h2>
+    <div class="stats">
+      <div class="stat">
+        <h3 id="totalBooks">0</h3>
+        <p>Total Books</p>
       </div>
-    </section>
+      <div class="stat">
+        <h3 id="availableBooks">0</h3>
+        <p>Available</p>
+      </div>
+      <div class="stat">
+        <h3 id="borrowedBooks">0</h3>
+        <p>Borrowed</p>
+      </div>
+      <div class="stat">
+        <h3 id="lateBooks">0</h3>
+        <p>Overdue</p>
+      </div>
+    </div>
 
-    <!-- call to action -->
-    <section>
-      <div class="container" style="text-align:center">
-        <h2 class="section-title reveal">Ready to organize?</h2>
-        <p class="section-sub reveal">Jump into the catalog and add your first book.</p>
-        <a href="books.html" class="btn reveal">Go to Library &rarr;</a>
-      </div>
-    </section>
-  </main>
+    <div class="box">
+      <h2>How to use it</h2>
+      <ol>
+        <li>Go to the <a href="books.html">Books</a> page.</li>
+        <li>Add a new book using the form at the top.</li>
+        <li>Click <b>Issue</b> to lend a book to someone. It will be due in 2 weeks.</li>
+        <li>Click <b>Return</b> when the book comes back.</li>
+        <li>Overdue books are shown in red.</li>
+      </ol>
+    </div>
+
+  </div>
 
   <footer>
-    <p>&copy; <span id="year"></span> Shelfwise &middot; Built by Your Name &middot; <a href="https://github.com/" target="_blank">GitHub</a></p>
+    <p>&copy; 2026 Library Management | Made by Your Name</p>
   </footer>
 
   <script src="js/main.js"></script>

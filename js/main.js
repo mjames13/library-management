@@ -1,140 +1,71 @@
-// main.js - stuff used on every page (menu, animations, toast, contact form)
+// main.js - code used on all pages
 
-// ----- mobile menu -----
-const menuBtn = document.querySelector(".menu-btn");
-const navLinks = document.querySelector(".nav-links");
-
-if (menuBtn) {
-  menuBtn.addEventListener("click", () => {
-    menuBtn.classList.toggle("open");
-    navLinks.classList.toggle("open");
-  });
+// highlight the page we are on in the menu
+var links = document.querySelectorAll("nav ul li a");
+var page = window.location.pathname.split("/").pop();
+if (page == "") {
+  page = "index.html";
+}
+for (var i = 0; i < links.length; i++) {
+  if (links[i].getAttribute("href") == page) {
+    links[i].className = "active";
+  }
 }
 
-// ----- highlight the current page in the nav -----
-const currentPage = location.pathname.split("/").pop() || "index.html";
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  if (link.getAttribute("href") === currentPage) {
-    link.classList.add("active");
-  }
-});
+// typing effect on home page
+var typingText = document.getElementById("typing");
+if (typingText) {
+  var words = ["organized", "easy to find", "on time"];
+  var wordNum = 0;
+  var letterNum = 0;
+  var deleting = false;
 
-// ----- fade sections in when you scroll to them -----
-const revealItems = document.querySelectorAll(".reveal");
+  function typeWord() {
+    var word = words[wordNum];
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-        observer.unobserve(entry.target); // only animate once
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-
-revealItems.forEach((item) => observer.observe(item));
-
-// ----- typing effect on the home page -----
-const typedEl = document.querySelector(".typed");
-
-if (typedEl) {
-  const words = ["organized.", "tracked.", "easy to find.", "never lost."];
-  let wordIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
-
-  function type() {
-    const word = words[wordIndex];
-
-    if (deleting) {
-      charIndex--;
+    if (deleting == false) {
+      letterNum++;
     } else {
-      charIndex++;
+      letterNum--;
     }
+    typingText.innerHTML = word.substring(0, letterNum);
 
-    typedEl.textContent = word.substring(0, charIndex);
-
-    let speed = deleting ? 50 : 110;
-
-    if (!deleting && charIndex === word.length) {
-      speed = 1500; // pause at the end of a word
+    var speed = 120;
+    if (deleting == false && letterNum == word.length) {
+      speed = 1500;
       deleting = true;
-    } else if (deleting && charIndex === 0) {
+    } else if (deleting == true && letterNum == 0) {
       deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      speed = 400;
-    }
-
-    setTimeout(type, speed);
-  }
-
-  type();
-}
-
-// ----- small popup message at the bottom -----
-function showToast(msg) {
-  let toast = document.querySelector(".toast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.className = "toast";
-    document.body.appendChild(toast);
-  }
-  toast.textContent = msg;
-  toast.classList.add("show");
-
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => toast.classList.remove("show"), 2500);
-}
-
-// ----- count up numbers (used for the stats) -----
-function countUp(el, target) {
-  let current = 0;
-  const step = Math.max(1, Math.ceil(target / 30));
-  const timer = setInterval(() => {
-    current += step;
-    if (current >= target) {
-      current = target;
-      clearInterval(timer);
-    }
-    el.textContent = current;
-  }, 30);
-}
-
-// ----- contact form -----
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let ok = true;
-
-    const fields = [
-      { id: "name", check: (v) => v.trim().length >= 2 },
-      { id: "email", check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
-      { id: "message", check: (v) => v.trim().length >= 10 },
-    ];
-
-    fields.forEach((f) => {
-      const input = document.getElementById(f.id);
-      const group = input.parentElement;
-      if (f.check(input.value)) {
-        group.classList.remove("invalid");
-      } else {
-        group.classList.add("invalid");
-        ok = false;
+      wordNum++;
+      if (wordNum == words.length) {
+        wordNum = 0;
       }
-    });
-
-    if (ok) {
-      document.getElementById("successMsg").style.display = "block";
-      contactForm.reset();
-      showToast("Message sent - thanks!");
+    } else if (deleting == true) {
+      speed = 60;
     }
-  });
+    setTimeout(typeWord, speed);
+  }
+
+  typeWord();
 }
 
-// footer year
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+// contact form check
+function sendMessage() {
+  var name = document.getElementById("name").value;
+  var email = document.getElementById("email").value;
+  var msg = document.getElementById("msg").value;
+  var result = document.getElementById("result");
+
+  if (name == "" || email == "" || msg == "") {
+    result.innerHTML = "Please fill in all the fields.";
+    result.style.color = "red";
+  } else if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+    result.innerHTML = "Please enter a valid email.";
+    result.style.color = "red";
+  } else {
+    result.innerHTML = "Thank you " + name + "! Your message has been sent.";
+    result.style.color = "green";
+    document.getElementById("contactForm").reset();
+  }
+  return false; // stop the page from reloading
+}

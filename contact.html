@@ -3,81 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shelfwise | Contact</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Library Management - Contact</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="logo">Shelf<span>wise</span></a>
-      <button class="menu-btn" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="books.html">Library</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
+  <nav>
+    <div class="logo">My Library</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
   </nav>
 
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <h1>Get in Touch</h1>
-        <p>Questions, ideas or a book suggestion? Send a message.</p>
-      </div>
+  <div class="content">
+    <h1>Contact</h1>
+
+    <div class="box">
+      <p>Have a question or want to suggest a book? Send me a message.</p>
+      <p><b>Email:</b> your.email@example.com</p>
+
+      <form id="contactForm" onsubmit="return sendMessage()">
+        <label for="name">Name</label>
+        <input type="text" id="name">
+
+        <label for="email">Email</label>
+        <input type="text" id="email">
+
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="5"></textarea>
+
+        <br><br>
+        <button type="submit" class="btn">Send Message</button>
+        <p class="message" id="result"></p>
+      </form>
     </div>
-
-    <section style="padding-top:20px">
-      <div class="container contact-wrap">
-        <div class="card contact-info reveal">
-          <h3>Contact Info</h3>
-          <p>📧 your.email@example.com</p>
-          <p>📍 Your City, State</p>
-          <p>💻 <a href="https://github.com/" target="_blank">github.com/your-username</a></p>
-          <p>Usually replies within a day or two.</p>
-        </div>
-
-        <div class="card reveal">
-          <form id="contactForm" novalidate>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name">
-              <p class="error">Please enter your name</p>
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email">
-              <p class="error">Please enter a valid email</p>
-            </div>
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <select id="subject">
-                <option>General question</option>
-                <option>Book suggestion</option>
-                <option>Report a problem</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" rows="5"></textarea>
-              <p class="error">Message should be at least 10 characters</p>
-            </div>
-            <button type="submit" class="btn">Send Message</button>
-            <div class="success" id="successMsg">Thanks! Your message was received.</div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
+  </div>
 
   <footer>
-    <p>&copy; <span id="year"></span> Shelfwise &middot; Built by Your Name &middot; <a href="https://github.com/" target="_blank">GitHub</a></p>
+    <p>&copy; 2026 Library Management | Made by Your Name</p>
   </footer>
 
   <script src="js/main.js"></script>
