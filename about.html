@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelfwise | About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Shelf<span>wise</span></a>
+      <button class="menu-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Library</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>About</h1>
+        <p>The person and the idea behind Shelfwise</p>
+      </div>
+    </div>
+
+    <section style="padding-top:20px">
+      <div class="container about-wrap">
+        <div class="reveal">
+          <!-- swap this for <img src="images/profile.jpg" class="profile-pic" alt="..."> later -->
+          <div class="profile-pic">YN</div>
+        </div>
+
+        <div class="about-text reveal">
+          <h2>Hi, I'm Your Name</h2>
+          <p>I'm a student studying [your major] at [your school]. I built Shelfwise as a web development project to practice HTML, CSS and JavaScript on something useful instead of just a static page.</p>
+
+          <h2>Why a Library System?</h2>
+          <p>Small libraries, school clubs and even home book collections usually track books on paper or in a messy spreadsheet. I wanted to make something simple where you can see what's on the shelf, who has what, and when it's due back.</p>
+
+          <h2>How It Works</h2>
+          <p>The whole app runs in the browser. Books are saved in localStorage, so your changes stay after a refresh. The "Quick fill" feature uses the free Open Library API to fetch book details, and covers are loaded from the ISBN.</p>
+
+          <h2>Skills Used</h2>
+          <div class="skills">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript (ES6)</span>
+            <span>Fetch API</span>
+            <span>localStorage</span>
+            <span>Responsive Design</span>
+            <span>Git &amp; GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Shelfwise &middot; Built by Your Name &middot; <a href="https://github.com/" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelfwise | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Shelf<span>wise</span></a>
+      <button class="menu-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Library</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- hero -->
+    <header class="hero">
+      <div class="container">
+        <h1>Keep every book <span class="typed"></span></h1>
+        <p>Shelfwise is a simple library management system. Add books, issue them to readers, track due dates and see what's on the shelf in one place.</p>
+        <div class="hero-buttons">
+          <a href="books.html" class="btn">Open the Library</a>
+          <a href="about.html" class="btn btn-outline">About the Project</a>
+        </div>
+        <div class="book-stack">
+          <div></div><div></div><div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- stats -->
+    <section>
+      <div class="container">
+        <h2 class="section-title reveal">The Library Right Now</h2>
+        <p class="section-sub reveal">Live numbers from the catalog</p>
+        <div class="stats reveal" id="homeStats">
+          <div class="stat"><div class="num" id="statTotal">0</div><div class="label">Total books</div></div>
+          <div class="stat"><div class="num" id="statAvailable">0</div><div class="label">On the shelf</div></div>
+          <div class="stat"><div class="num" id="statBorrowed">0</div><div class="label">Borrowed</div></div>
+          <div class="stat"><div class="num" id="statOverdue">0</div><div class="label">Overdue</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- features -->
+    <section class="alt-bg">
+      <div class="container">
+        <h2 class="section-title reveal">What You Can Do</h2>
+        <p class="section-sub reveal">Everything a small library needs, nothing it doesn't</p>
+        <div class="features">
+          <div class="card reveal">
+            <div class="icon">📚</div>
+            <h3>Manage the Catalog</h3>
+            <p>Add, edit and remove books. Covers load automatically from the ISBN.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">🔎</div>
+            <h3>Search &amp; Filter</h3>
+            <p>Find a book by title, author or ISBN, and filter by genre or status.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">📖</div>
+            <h3>Issue &amp; Return</h3>
+            <p>Lend a book to a reader with a due date, and mark it returned in one click.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">⏰</div>
+            <h3>Overdue Alerts</h3>
+            <p>Books past their due date get flagged so nothing goes missing.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">🌐</div>
+            <h3>Online Lookup</h3>
+            <p>Type a title and pull the details from the Open Library API.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">📱</div>
+            <h3>Works Anywhere</h3>
+            <p>Responsive layout for phone, tablet and desktop, with grid and list views.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- call to action -->
+    <section>
+      <div class="container" style="text-align:center">
+        <h2 class="section-title reveal">Ready to organize?</h2>
+        <p class="section-sub reveal">Jump into the catalog and add your first book.</p>
+        <a href="books.html" class="btn reveal">Go to Library &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Shelfwise &middot; Built by Your Name &middot; <a href="https://github.com/" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>

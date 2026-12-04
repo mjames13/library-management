@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelfwise | Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Shelf<span>wise</span></a>
+      <button class="menu-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Library</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <h1>The Library</h1>
+        <p>Browse, add, issue and return books</p>
+      </div>
+    </div>
+
+    <div class="container" style="padding-bottom:60px">
+
+      <div class="toolbar">
+        <input type="text" id="search" placeholder="Search by title, author or ISBN...">
+        <select id="genreFilter"></select>
+        <select id="statusFilter">
+          <option value="all">All books</option>
+          <option value="available">Available</option>
+          <option value="borrowed">Borrowed</option>
+          <option value="overdue">Overdue</option>
+        </select>
+        <select id="sortBy">
+          <option value="title">Sort: Title</option>
+          <option value="author">Sort: Author</option>
+          <option value="year">Sort: Year</option>
+          <option value="newest">Sort: Recently added</option>
+        </select>
+        <div class="view-toggle">
+          <button class="active" data-view="grid">Grid</button>
+          <button data-view="list">List</button>
+        </div>
+        <button class="btn" id="addBtn">+ Add Book</button>
+      </div>
+
+      <div class="mini-stats" id="miniStats"></div>
+
+      <div class="book-grid" id="bookList"></div>
+
+      <p style="text-align:center;margin-top:40px">
+        <button class="btn btn-small btn-outline" id="resetBtn">Reset to sample books</button>
+      </p>
+    </div>
+  </main>
+
+  <!-- add / edit book popup -->
+  <div class="modal" id="bookModal">
+    <div class="modal-box">
+      <button class="close-btn" aria-label="Close">&times;</button>
+      <h2 id="modalTitle">Add a Book</h2>
+
+      <div class="form-group">
+        <label for="lookupQuery">Quick fill from Open Library</label>
+        <div class="lookup">
+          <input type="text" id="lookupQuery" placeholder="e.g. The Alchemist">
+          <button type="button" class="btn btn-small" id="lookupBtn">Find</button>
+        </div>
+        <p class="hint">Optional. Fills in the form for you, you can still edit it.</p>
+      </div>
+
+      <form id="bookForm">
+        <div class="form-group">
+          <label for="bTitle">Title *</label>
+          <input type="text" id="bTitle" required>
+        </div>
+        <div class="form-group">
+          <label for="bAuthor">Author *</label>
+          <input type="text" id="bAuthor" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bYear">Year</label>
+            <input type="number" id="bYear" min="0" max="2100">
+          </div>
+          <div class="form-group">
+            <label for="bGenre">Genre</label>
+            <input type="text" id="bGenre" list="genreList" placeholder="Fiction">
+            <datalist id="genreList">
+              <option value="Fiction"><option value="Fantasy"><option value="History">
+              <option value="Science"><option value="Technology"><option value="Self-Help">
+              <option value="Biography"><option value="Children">
+            </datalist>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bIsbn">ISBN</label>
+          <input type="text" id="bIsbn" placeholder="Used to load the cover">
+        </div>
+        <button type="submit" class="btn">Save Book</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- issue book popup -->
+  <div class="modal" id="issueModal">
+    <div class="modal-box">
+      <button class="close-btn" aria-label="Close">&times;</button>
+      <h2>Issue Book</h2>
+      <p style="margin-bottom:14px">Lending <b id="issueBookName"></b></p>
+      <form id="issueForm">
+        <div class="form-group">
+          <label for="iName">Borrower name *</label>
+          <input type="text" id="iName" required>
+        </div>
+        <div class="form-group">
+          <label for="iDue">Due date *</label>
+          <input type="date" id="iDue" required>
+        </div>
+        <button type="submit" class="btn">Issue</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Shelfwise &middot; Built by Your Name &middot; <a href="https://github.com/" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>
