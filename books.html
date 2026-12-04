@@ -25,8 +25,20 @@
       <h2>Add a New Book</h2>
       <form id="addForm" onsubmit="return addBook()">
         <div class="form-row">
-          <input type="text" id="title" placeholder="Title"><input type="text" id="author" placeholder="Author"><input type="text" id="genre" placeholder="Genre"><input type="number" id="year" placeholder="Year">
+          <input type="text" id="title" placeholder="Title *"><input type="text" id="author" placeholder="Author *"><select id="genre">
+            <option>Fiction</option>
+            <option>Fantasy</option>
+            <option>Science Fiction</option>
+            <option>History</option>
+            <option>Biography</option>
+            <option>Science</option>
+            <option>Technology</option>
+            <option>Self-Help</option>
+            <option>Other</option>
+          </select><input type="number" id="year" placeholder="Year">
         </div>
+        <input type="text" id="image" placeholder="Image link (optional) - for example https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg">
+        <p class="hint">Tip: right click a book cover on any website, choose "Copy image address" and paste it here. Leave it empty to use a plain cover.</p>
         <br>
         <button type="submit" class="btn">Add Book</button>
         <p class="message" id="addMessage"></p>
@@ -35,13 +47,27 @@
 
     <div class="box">
       <h2>All Books</h2>
-      <input type="text" id="search" placeholder="Search by title or author..." onkeyup="showBooks()">
-      <br><br>
+      <div class="filters">
+        <input type="text" id="search" placeholder="Search by title or author..." onkeyup="showBooks()">
+        <select id="genreFilter" onchange="showBooks()">
+          <option value="All">All genres</option>
+          <option>Fiction</option>
+          <option>Fantasy</option>
+          <option>Science Fiction</option>
+          <option>History</option>
+          <option>Biography</option>
+          <option>Science</option>
+          <option>Technology</option>
+          <option>Self-Help</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <p id="bookCount" class="hint"></p>
       <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>#</th>
+            <th>Cover</th>
             <th>Title</th>
             <th>Author</th>
             <th>Genre</th>
@@ -53,11 +79,13 @@
         <tbody id="bookTable"></tbody>
       </table>
       </div>
+      <br>
+      <button class="small-btn" onclick="resetBooks()">Reset to sample books</button>
     </div>
   </div>
 
   <footer>
-    <p>&copy; 2026 Library Management | Made by Your Name</p>
+    <p>&copy; 2026 Library Management | Made by James | Kennesaw State University</p>
   </footer>
 
   <script src="js/main.js"></script>

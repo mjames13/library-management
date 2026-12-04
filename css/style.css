@@ -159,9 +159,44 @@ input:focus, textarea:focus {
   border-color: #2e5a44;
 }
 
-.form-row input {
+.form-row input,
+.form-row select {
   width: 24%;
   margin-right: 1%;
+  margin-bottom: 8px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #777;
+  margin: 6px 0;
+}
+
+.filters input {
+  width: 70%;
+}
+
+.filters select {
+  width: 28%;
+  margin-left: 1%;
+}
+
+/* book cover pictures in the table */
+img.cover {
+  width: 50px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s;
+}
+
+img.cover:hover {
+  transform: scale(1.8);
+}
+
+td.actions button {
+  margin-bottom: 4px;
 }
 
 .message {
@@ -184,6 +219,7 @@ th, td {
   padding: 10px;
   border-bottom: 1px solid #ddd;
   text-align: left;
+  word-break: break-word;
 }
 
 th {
@@ -281,8 +317,12 @@ footer {
     margin: 0 5px;
   }
 
-  .form-row input {
+  .form-row input,
+  .form-row select,
+  .filters input,
+  .filters select {
     width: 100%;
+    margin-left: 0;
   }
 
   .profile {
@@ -293,4 +333,8 @@ footer {
   table {
     font-size: 13px;
   }
+}
+
+td.year {
+  white-space: nowrap;
 }

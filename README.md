@@ -1,10 +1,10 @@
 # Library Management Website
 
-My web development project. A simple library management system made with HTML, CSS and JavaScript.
+Web development project by James, Kennesaw State University (KSU). A simple library management system made with HTML, CSS and JavaScript.
 
 ## Pages
 - Home - welcome page and library summary
-- Books - add books, issue, return, delete and search
+- Books - add books with cover images, issue, return, delete, search and filter by genre
 - About - about me and the project
 - Contact - contact form
 

@@ -51,19 +51,19 @@ if (typingText) {
 
 // contact form check
 function sendMessage() {
-  var name = document.getElementById("name").value;
-  var email = document.getElementById("email").value;
-  var msg = document.getElementById("msg").value;
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var msg = document.getElementById("msg").value.trim();
   var result = document.getElementById("result");
 
   if (name == "" || email == "" || msg == "") {
     result.innerHTML = "Please fill in all the fields.";
     result.style.color = "red";
-  } else if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+  } else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) == false) {
     result.innerHTML = "Please enter a valid email.";
     result.style.color = "red";
   } else {
-    result.innerHTML = "Thank you " + name + "! Your message has been sent.";
+    result.innerHTML = "Thank you " + name.replace(/</g, "&lt;") + "! Your message has been sent.";
     result.style.color = "green";
     document.getElementById("contactForm").reset();
   }
