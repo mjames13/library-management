@@ -1,20 +1,22 @@
-/* Library Management - style.css */
+/* Library Management - style.css
+   colors: KSU black #231f20, gold #ffc629, grey #b0b3b2 */
 
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f1ea;
+  background-color: #f2f2f2;
   color: #333;
 }
 
 /* navigation bar */
 nav {
-  background-color: #2e5a44;
+  background-color: #231f20;
+  border-bottom: 4px solid #ffc629;
   padding: 15px 40px;
 }
 
 nav .logo {
-  color: white;
+  color: #ffc629;
   font-size: 22px;
   font-weight: bold;
   font-family: Georgia, serif;
@@ -38,12 +40,13 @@ nav ul li a {
   text-decoration: none;
   padding: 5px 8px;
   border-radius: 4px;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 nav ul li a:hover,
 nav ul li a.active {
-  background-color: #4a7d63;
+  background-color: #ffc629;
+  color: #231f20;
 }
 
 /* main content */
@@ -67,7 +70,21 @@ nav ul li a.active {
 
 h1, h2 {
   font-family: Georgia, serif;
-  color: #2e5a44;
+  color: #231f20;
+}
+
+/* small gold line under the main page titles */
+h1:after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ffc629;
+  margin-top: 8px;
+}
+
+.welcome h1:after {
+  margin: 8px auto 0;
 }
 
 h1 {
@@ -89,14 +106,17 @@ h1 {
 }
 
 #typing {
-  color: #b5803a;
-  border-right: 2px solid #b5803a;
+  background-color: #ffc629;
+  color: #231f20;
+  padding: 0 6px;
+  border-right: 3px solid #231f20;
 }
 
 .btn {
   display: inline-block;
-  background-color: #2e5a44;
-  color: white;
+  background-color: #ffc629;
+  color: #231f20;
+  font-weight: bold;
   padding: 10px 20px;
   border: none;
   border-radius: 4px;
@@ -107,7 +127,8 @@ h1 {
 }
 
 .btn:hover {
-  background-color: #4a7d63;
+  background-color: #231f20;
+  color: #ffc629;
 }
 
 .stats {
@@ -122,14 +143,14 @@ h1 {
   padding: 15px;
   background-color: white;
   border: 1px solid #ddd;
-  border-top: 4px solid #b5803a;
+  border-top: 4px solid #ffc629;
   border-radius: 6px;
 }
 
 .stat h3 {
   font-size: 30px;
   margin: 5px 0;
-  color: #2e5a44;
+  color: #231f20;
 }
 
 .stat p {
@@ -154,9 +175,10 @@ input, textarea, select {
   font-size: 14px;
 }
 
-input:focus, textarea:focus {
+input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: #2e5a44;
+  border-color: #ffc629;
+  box-shadow: 0 0 0 2px #ffe8a3;
 }
 
 .form-row input,
@@ -223,12 +245,12 @@ th, td {
 }
 
 th {
-  background-color: #2e5a44;
-  color: white;
+  background-color: #231f20;
+  color: #ffc629;
 }
 
 tr:hover {
-  background-color: #f9f6ef;
+  background-color: #fff8e1;
 }
 
 tr.overdue {
@@ -237,16 +259,15 @@ tr.overdue {
 
 .small-btn {
   padding: 4px 10px;
-  border: 1px solid #2e5a44;
+  border: 1px solid #231f20;
   background-color: white;
-  color: #2e5a44;
+  color: #231f20;
   border-radius: 3px;
   cursor: pointer;
 }
 
 .small-btn:hover {
-  background-color: #2e5a44;
-  color: white;
+  background-color: #ffc629;
 }
 
 .delete-btn {
@@ -265,7 +286,7 @@ tr.overdue {
 }
 
 .borrowed {
-  color: #b5803a;
+  color: #9a6b00;
   font-weight: bold;
 }
 
@@ -279,8 +300,9 @@ tr.overdue {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background-color: #2e5a44;
-  color: white;
+  background-color: #231f20;
+  color: #ffc629;
+  border: 4px solid #ffc629;
   font-size: 50px;
   line-height: 150px;
   text-align: center;
@@ -294,8 +316,9 @@ tr.overdue {
 
 /* footer */
 footer {
-  background-color: #2e5a44;
-  color: white;
+  background-color: #231f20;
+  border-top: 4px solid #ffc629;
+  color: #b0b3b2;
   text-align: center;
   padding: 15px;
   margin-top: 40px;
@@ -337,4 +360,12 @@ footer {
 
 td.year {
   white-space: nowrap;
+}
+
+/* links inside the boxes */
+.box a {
+  color: #231f20;
+  font-weight: bold;
+  text-decoration-color: #ffc629;
+  text-decoration-thickness: 2px;
 }
