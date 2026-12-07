@@ -122,7 +122,7 @@ function loadBooks() {
       return;
     } catch (e) {
       // saved data is broken, so we start again with the sample books
-      console.log("Could not read saved books, resetting the list.");
+      console.log("Could not read saved books, resetting the list.", e);
     }
   }
   books = sampleBooks();

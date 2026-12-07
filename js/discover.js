@@ -315,6 +315,7 @@ async function showAuthorInfo(name, authorKey) {
       escapeHTML(author.name || name) + " on Open Library</a></p>";
     box.innerHTML = html;
   } catch (err) {
+    console.log("Could not load author info:", err);
     box.innerHTML = "<h2>" + escapeHTML(name) + "</h2>";
   }
 }
@@ -377,7 +378,7 @@ async function openDetails(key, doc, workData) {
           authorNames.push(info.name || "Unknown author");
           authorKeys.push(aKey);
         } catch (e) {
-          // skip authors we can't load
+          console.log("Skipping an author we could not load:", e);
         }
       }
     }
@@ -478,10 +479,10 @@ function detailRating(ratings, doc) {
 // read / borrow links, only when Open Library really has them
 function readLinks(doc, title) {
   var html = "<div class='read-links'>";
-  var ia = Array.isArray(doc.ia) ? doc.ia[0] : null;
 
-  if (doc.ebook_access == "public" && ia && isArchiveId(ia)) {
-    html += "<a class='btn' href='https://archive.org/details/" + ia + "' target='_blank' rel='noopener'>Read " + escapeHTML(title) + " free online</a>";
+  // the Open Library book page always shows the right "Read" button for free books
+  if (doc.ebook_access == "public") {
+    html += "<a class='btn' href='https://openlibrary.org" + doc.key + "' target='_blank' rel='noopener'>Read " + escapeHTML(title) + " free on Open Library</a>";
   } else if (doc.ebook_access == "borrowable" && isEditionKey(doc.lending_edition_s)) {
     html += "<a class='btn' href='https://openlibrary.org/books/" + doc.lending_edition_s + "' target='_blank' rel='noopener'>Borrow or preview " +
       escapeHTML(title) + " on Open Library</a><p class='hint'>Borrowing is free but needs an Open Library account.</p>";
@@ -592,6 +593,7 @@ async function loadSampleBook() {
     var work = await getLocalJSON("data/sample-book.json");
     openDetails(work.key, { title: work.title, cover_i: work.covers ? work.covers[0] : null }, work);
   } catch (err) {
+    console.log("Sample file error:", err);
     alert("Could not read the sample JSON file.");
   }
 }
@@ -633,7 +635,7 @@ function setLayout(layout) {
   try {
     localStorage.setItem("resultLayout", layout);
   } catch (e) {
-    // not important if this fails
+    console.log("Could not remember the layout:", e); // not important
   }
 }
 
@@ -701,7 +703,7 @@ dialog.addEventListener("close", function () {
   try {
     layout = localStorage.getItem("resultLayout") || "grid";
   } catch (e) {
-    // use grid
+    console.log("Using grid layout:", e);
   }
   setLayout(layout == "list" ? "list" : "grid");
   searchState.type = "subject";

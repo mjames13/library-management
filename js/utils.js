@@ -69,10 +69,6 @@ function isEditionKey(key) {
   return /^OL\d+M$/.test(key);
 }
 
-function isArchiveId(id) {
-  return /^[A-Za-z0-9._-]+$/.test(id);
-}
-
 // some common language codes used by Open Library
 var LANGUAGES = {
   eng: "English", spa: "Spanish", fre: "French", ger: "German", ita: "Italian",

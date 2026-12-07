@@ -9,6 +9,7 @@ function loadShelf() {
     var saved = JSON.parse(localStorage.getItem(SHELF_NAME));
     shelf = Array.isArray(saved) ? saved : [];
   } catch (e) {
+    console.log("Could not read the saved bookshelf, starting empty.", e);
     shelf = [];
   }
 }
@@ -194,6 +195,7 @@ function importJSON(file) {
     try {
       data = JSON.parse(reader.result);
     } catch (e) {
+      console.log("Import failed:", e);
       shelfMessage("That file is not valid JSON.", "red");
       return;
     }

@@ -83,10 +83,6 @@ h1:after {
   margin-top: 8px;
 }
 
-.welcome h1:after {
-  margin: 8px auto 0;
-}
-
 h1 {
   font-size: 34px;
 }
@@ -97,12 +93,6 @@ h1 {
   border-radius: 6px;
   padding: 20px;
   margin-bottom: 20px;
-}
-
-/* home page */
-.welcome {
-  text-align: center;
-  padding: 40px 20px;
 }
 
 #typing {
