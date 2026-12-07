@@ -131,6 +131,7 @@ function loadBooks() {
 
 function saveBooks() {
   localStorage.setItem(STORAGE_NAME, JSON.stringify(books));
+  showStats(); // keep the summary numbers up to date
 }
 
 // check if a borrowed book is past its due date
@@ -197,7 +198,7 @@ function showBooks() {
     }
 
     rows += "<tr class='" + rowClass + "'>";
-    rows += "<td><img class='cover' src='" + cleanText(image) + "' alt='cover' onerror=\"this.onerror=null; this.src='" + NO_COVER + "'\"></td>";
+    rows += "<td><img class='cover' src='" + cleanText(image) + "' alt='Cover of " + cleanText(b.title) + "' onerror=\"this.onerror=null; this.src='" + NO_COVER + "'\"></td>";
     rows += "<td><b>" + cleanText(b.title) + "</b></td>";
     rows += "<td>" + cleanText(b.author) + "</td>";
     rows += "<td>" + cleanText(b.genre) + "</td>";

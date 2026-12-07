@@ -3,68 +3,312 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library Management - Home</title>
+  <meta name="description" content="My Library - search Open Library, save books to your bookshelf and manage a small library.">
+  <title>Discover Books | My Library</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <nav>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <nav aria-label="Main menu">
     <div class="logo">My Library</div>
     <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="books.html">Books</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#discover" data-view="discover">Discover Books</a></li>
+      <li><a href="#bookshelf" data-view="bookshelf">My Bookshelf <span class="badge" id="shelfBadge">0</span></a></li>
+      <li><a href="#manage" data-view="manage">Library Management</a></li>
+      <li><a href="#about" data-view="about">About</a></li>
+      <li><a href="#contact" data-view="contact">Contact</a></li>
     </ul>
   </nav>
 
-  <div class="content">
+  <main id="main" class="content" tabindex="-1">
 
-    <div class="welcome">
-      <h1>Keep your books <span id="typing"></span></h1>
-      <p>A simple library management system to add books, lend them out and keep track of when they are due back.</p>
-      <a href="books.html" class="btn">Go to Books</a>
+    <!-- ========== DISCOVER BOOKS (Open Library search) ========== -->
+    <section id="view-discover" class="view" aria-labelledby="discoverTitle">
+      <h1 id="discoverTitle" tabindex="-1">Discover Books</h1>
+      <p class="intro">Search millions of books from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. Find books that are <span id="typing"></span></p>
+
+      <div class="box">
+        <form id="searchForm" role="search" aria-label="Search Open Library">
+          <div class="search-row">
+            <div class="field small">
+              <label for="searchType">Search by</label>
+              <select id="searchType">
+                <option value="q">All fields</option>
+                <option value="title">Title</option>
+                <option value="author">Author</option>
+                <option value="subject">Subject</option>
+                <option value="publisher">Publisher</option>
+                <option value="isbn">ISBN</option>
+              </select>
+            </div>
+            <div class="field grow">
+              <label for="searchText">Search for</label>
+              <input type="search" id="searchText" placeholder="e.g. The Hobbit, Tolkien, science, 9780547928227" autocomplete="off">
+            </div>
+            <div class="field">
+              <button type="submit" class="btn" id="searchBtn">Search</button>
+            </div>
+          </div>
+          <p class="message" id="searchError" role="alert"></p>
+        </form>
+
+        <div class="browse">
+          <h2 class="small-title">Browse popular subjects</h2>
+          <div class="chips" id="subjectChips">
+            <button type="button" class="chip" data-subject="fantasy">Fantasy</button>
+            <button type="button" class="chip" data-subject="science_fiction">Science Fiction</button>
+            <button type="button" class="chip" data-subject="mystery">Mystery</button>
+            <button type="button" class="chip" data-subject="romance">Romance</button>
+            <button type="button" class="chip" data-subject="history">History</button>
+            <button type="button" class="chip" data-subject="biography">Biography</button>
+            <button type="button" class="chip" data-subject="science">Science</button>
+            <button type="button" class="chip" data-subject="programming">Programming</button>
+            <button type="button" class="chip" data-subject="poetry">Poetry</button>
+            <button type="button" class="chip" data-subject="children">Children</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div id="browseInfo" class="browse-info" hidden></div>
+
+        <div class="results-bar">
+          <p id="resultInfo" class="result-info" aria-live="polite"></p>
+          <div class="results-controls">
+            <label for="sortBy" class="inline-label">Sort</label>
+            <select id="sortBy">
+              <option value="">Most relevant</option>
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="rating">Highest rated</option>
+            </select>
+            <label class="check-label"><input type="checkbox" id="readableOnly"> Readable online only</label>
+            <div class="view-toggle" role="group" aria-label="Result layout">
+              <button type="button" class="small-btn" id="gridBtn" aria-pressed="true">Grid</button>
+              <button type="button" class="small-btn" id="listBtn" aria-pressed="false">List</button>
+            </div>
+            <button type="button" class="small-btn" id="jsonBtn" aria-expanded="false" aria-controls="resultsJson">View JSON</button>
+          </div>
+        </div>
+
+        <pre id="resultsJson" class="json-box" hidden tabindex="0" aria-label="Raw JSON of the search results"></pre>
+
+        <div id="searchStatus" class="status" aria-live="polite"></div>
+        <ul id="results" class="results grid"></ul>
+        <div class="center">
+          <button type="button" class="btn" id="loadMoreBtn" hidden>Load more</button>
+        </div>
+      </div>
+
+      <details class="box sample-data">
+        <summary>Sample JSON data (saved files)</summary>
+        <p>These buttons load book data saved as JSON files in this project and show it with the same layout as the live search. Data was taken from the Open Library API.</p>
+        <button type="button" class="small-btn" id="sampleBookBtn">Load single book JSON</button>
+        <button type="button" class="small-btn" id="sampleSearchBtn">Load search results JSON</button>
+      </details>
+    </section>
+
+    <!-- ========== MY BOOKSHELF ========== -->
+    <section id="view-bookshelf" class="view" aria-labelledby="shelfTitle" hidden>
+      <h1 id="shelfTitle" tabindex="-1">My Bookshelf</h1>
+      <p class="intro">Books you saved from Discover Books. This list is only for you and is separate from the library inventory in Library Management.</p>
+
+      <div class="box">
+        <div class="results-bar">
+          <p id="shelfInfo" class="result-info" aria-live="polite"></p>
+          <div class="results-controls">
+            <button type="button" class="small-btn" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="small-btn" id="exportJsonBtn">Export JSON</button>
+            <input type="file" id="importFile" accept=".json,application/json" class="sr-only">
+            <label for="importFile" class="small-btn file-label">Import JSON</label>
+            <button type="button" class="small-btn delete-btn" id="clearShelfBtn">Remove all</button>
+          </div>
+        </div>
+        <p class="message" id="shelfMessage" role="status"></p>
+        <ul id="shelfList" class="results grid"></ul>
+      </div>
+    </section>
+
+    <!-- ========== LIBRARY MANAGEMENT (librarian inventory) ========== -->
+    <section id="view-manage" class="view" aria-labelledby="manageTitle" hidden>
+      <h1 id="manageTitle" tabindex="-1">Library Management</h1>
+      <p class="intro">The librarian's own book inventory. Add books, issue them to readers and track due dates. These books are saved in this browser.</p>
+
+      <h2>Library Summary</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-num" id="totalBooks">0</p>
+          <p>Total Books</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num" id="availableBooks">0</p>
+          <p>Available</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num" id="borrowedBooks">0</p>
+          <p>Borrowed</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num" id="lateBooks">0</p>
+          <p>Overdue</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Add a New Book</h2>
+        <form id="addForm" onsubmit="return addBook()">
+          <div class="form-row">
+            <label for="title" class="sr-only">Title (required)</label>
+            <input type="text" id="title" placeholder="Title *"><label for="author" class="sr-only">Author (required)</label><input type="text" id="author" placeholder="Author *"><label for="genre" class="sr-only">Genre</label><select id="genre">
+              <option>Fiction</option>
+              <option>Fantasy</option>
+              <option>Science Fiction</option>
+              <option>History</option>
+              <option>Biography</option>
+              <option>Science</option>
+              <option>Technology</option>
+              <option>Self-Help</option>
+              <option>Other</option>
+            </select><label for="year" class="sr-only">Year</label><input type="number" id="year" placeholder="Year">
+          </div>
+          <label for="image" class="sr-only">Image link (optional)</label>
+          <input type="text" id="image" placeholder="Image link (optional) - for example https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg">
+          <p class="hint">Tip: right click a book cover on any website, choose "Copy image address" and paste it here. Leave it empty to use a plain cover.</p>
+          <button type="submit" class="btn">Add Book</button>
+          <p class="message" id="addMessage" role="status"></p>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2>All Books</h2>
+        <div class="filters">
+          <label for="search" class="sr-only">Search the inventory by title or author</label>
+          <input type="text" id="search" placeholder="Search by title or author..." onkeyup="showBooks()"><label for="genreFilter" class="sr-only">Filter by genre</label><select id="genreFilter" onchange="showBooks()">
+            <option value="All">All genres</option>
+            <option>Fiction</option>
+            <option>Fantasy</option>
+            <option>Science Fiction</option>
+            <option>History</option>
+            <option>Biography</option>
+            <option>Science</option>
+            <option>Technology</option>
+            <option>Self-Help</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <p id="bookCount" class="hint" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Library inventory</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cover</th>
+                <th scope="col">Title</th>
+                <th scope="col">Author</th>
+                <th scope="col">Genre</th>
+                <th scope="col">Year</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookTable"></tbody>
+          </table>
+        </div>
+        <br>
+        <button type="button" class="small-btn" onclick="resetBooks()">Reset to sample books</button>
+      </div>
+
+      <div class="box">
+        <h2>How to use it</h2>
+        <ol>
+          <li>Add a new book using the form above. You can also add a link to the book cover image.</li>
+          <li>Click <b>Issue</b> to lend a book to someone. It will be due in 2 weeks.</li>
+          <li>Click <b>Return</b> when the book comes back.</li>
+          <li>Click <b>Image</b> to add or change the cover of any book.</li>
+          <li>Overdue books are shown in red.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="view-about" class="view" aria-labelledby="aboutTitle" hidden>
+      <h1 id="aboutTitle" tabindex="-1">About Me</h1>
+
+      <div class="box">
+        <div class="profile" aria-hidden="true">J</div>
+        <h2>James</h2>
+        <p>I am a student at Kennesaw State University (KSU). I made this website as my web development project.</p>
+        <p>I wanted to build something useful, so I made a library website where you can search real books from Open Library, save your favorites, and also manage a small library with issue and return.</p>
+        <div class="clear"></div>
+      </div>
+
+      <div class="box">
+        <h2>About the Project</h2>
+        <p>This website is made with HTML, CSS and JavaScript. It works as a single-page application, so the tabs change without reloading the page.</p>
+        <p>Discover Books uses the free <a href="https://openlibrary.org/developers/api" target="_blank" rel="noopener">Open Library API</a> to get live book data in JSON format. My Bookshelf and Library Management save their data in the browser using localStorage.</p>
+      </div>
+
+      <div class="box">
+        <h2>What I Learned</h2>
+        <ul>
+          <li>Building a single-page website with HTML</li>
+          <li>Styling pages with CSS</li>
+          <li>Getting data from an API with fetch (AJAX)</li>
+          <li>Reading and showing JSON data</li>
+          <li>Saving data with localStorage and exporting it as CSV and JSON</li>
+          <li>Making a website accessible with labels, alt text and keyboard support</li>
+          <li>Hosting a website with GitHub Pages</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="view-contact" class="view" aria-labelledby="contactTitle" hidden>
+      <h1 id="contactTitle" tabindex="-1">Contact</h1>
+
+      <div class="box">
+        <p>Have a question or want to suggest a book? Send me a message.</p>
+
+        <form id="contactForm" onsubmit="return sendMessage()" novalidate>
+          <label for="name">Name</label>
+          <input type="text" id="name" autocomplete="name">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email">
+
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="5"></textarea>
+
+          <br><br>
+          <button type="submit" class="btn">Send Message</button>
+          <p class="message" id="result" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- book details popup -->
+  <dialog id="bookDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle">Book details</h2>
+      <button type="button" class="close-btn" id="dialogClose" aria-label="Close book details">&times;</button>
     </div>
-
-    <h2>Library Summary</h2>
-    <div class="stats">
-      <div class="stat">
-        <h3 id="totalBooks">0</h3>
-        <p>Total Books</p>
-      </div>
-      <div class="stat">
-        <h3 id="availableBooks">0</h3>
-        <p>Available</p>
-      </div>
-      <div class="stat">
-        <h3 id="borrowedBooks">0</h3>
-        <p>Borrowed</p>
-      </div>
-      <div class="stat">
-        <h3 id="lateBooks">0</h3>
-        <p>Overdue</p>
-      </div>
-    </div>
-
-    <div class="box">
-      <h2>How to use it</h2>
-      <ol>
-        <li>Go to the <a href="books.html">Books</a> page.</li>
-        <li>Add a new book using the form at the top. You can also add a link to the book cover image.</li>
-        <li>Click <b>Issue</b> to lend a book to someone. It will be due in 2 weeks.</li>
-        <li>Click <b>Return</b> when the book comes back.</li>
-        <li>Click <b>Image</b> to add or change the cover of any book.</li>
-        <li>Overdue books are shown in red.</li>
-      </ol>
-    </div>
-
-  </div>
+    <div id="dialogBody"></div>
+  </dialog>
 
   <footer>
     <p>&copy; 2026 Library Management | Made by James | Kennesaw State University</p>
+    <p class="small">Book data and covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></p>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/discover.js"></script>
+  <script src="js/bookshelf.js"></script>
   <script src="js/library.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

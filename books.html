@@ -2,93 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library Management - Books</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Library Management | My Library</title>
+  <!-- this page moved into the single-page app -->
+  <meta http-equiv="refresh" content="0; url=index.html#manage">
+  <script>location.replace("index.html#manage");</script>
 </head>
 <body>
-
-  <nav>
-    <div class="logo">My Library</div>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="books.html">Books</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </nav>
-
-  <div class="content">
-    <h1>Books</h1>
-
-    <div class="box">
-      <h2>Add a New Book</h2>
-      <form id="addForm" onsubmit="return addBook()">
-        <div class="form-row">
-          <input type="text" id="title" placeholder="Title *"><input type="text" id="author" placeholder="Author *"><select id="genre">
-            <option>Fiction</option>
-            <option>Fantasy</option>
-            <option>Science Fiction</option>
-            <option>History</option>
-            <option>Biography</option>
-            <option>Science</option>
-            <option>Technology</option>
-            <option>Self-Help</option>
-            <option>Other</option>
-          </select><input type="number" id="year" placeholder="Year">
-        </div>
-        <input type="text" id="image" placeholder="Image link (optional) - for example https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg">
-        <p class="hint">Tip: right click a book cover on any website, choose "Copy image address" and paste it here. Leave it empty to use a plain cover.</p>
-        <br>
-        <button type="submit" class="btn">Add Book</button>
-        <p class="message" id="addMessage"></p>
-      </form>
-    </div>
-
-    <div class="box">
-      <h2>All Books</h2>
-      <div class="filters">
-        <input type="text" id="search" placeholder="Search by title or author..." onkeyup="showBooks()">
-        <select id="genreFilter" onchange="showBooks()">
-          <option value="All">All genres</option>
-          <option>Fiction</option>
-          <option>Fantasy</option>
-          <option>Science Fiction</option>
-          <option>History</option>
-          <option>Biography</option>
-          <option>Science</option>
-          <option>Technology</option>
-          <option>Self-Help</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <p id="bookCount" class="hint"></p>
-      <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Cover</th>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Genre</th>
-            <th>Year</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="bookTable"></tbody>
-      </table>
-      </div>
-      <br>
-      <button class="small-btn" onclick="resetBooks()">Reset to sample books</button>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2026 Library Management | Made by James | Kennesaw State University</p>
-  </footer>
-
-  <script src="js/main.js"></script>
-  <script src="js/library.js"></script>
+  <p>This page has moved. <a href="index.html#manage">Go to Library Management</a>.</p>
 </body>
 </html>
