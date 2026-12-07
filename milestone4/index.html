@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milestone 4 - My Library book discovery, a single-page app using jQuery AJAX, Mustache.js templates and the Open Library API.">
+  <title>Book Discovery | My Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#searchSection" class="skip-link">Skip to search</a>
+
+  <header class="site-header">
+    <nav aria-label="Main menu">
+      <div class="logo">My Library</div>
+      <ul>
+        <li><a href="index.html" aria-current="page">Book Discovery</a></li>
+        <li><a href="../index.html#home">Project Homepage</a></li>
+      </ul>
+    </nav>
+    <div class="header-text">
+      <p class="tagline">Open Library Book Discovery</p>
+    </div>
+  </header>
+
+  <main>
+    <h1>Book Discovery</h1>
+    <p class="intro">Milestone 4: search Open Library, switch between Grid View and List View, page through the results and open any book's details on this same page. Data is loaded with jQuery AJAX and shown with Mustache.js templates.</p>
+
+    <!-- 1. search -->
+    <section id="searchSection" class="panel" aria-labelledby="searchHeading">
+      <h2 id="searchHeading">Search for Books</h2>
+      <form id="searchForm" role="search" novalidate>
+        <label for="searchText">Book title or keyword</label>
+        <div class="search-row">
+          <input type="search" id="searchText" name="q" maxlength="100" placeholder="Enter book title or keyword..." autocomplete="off" aria-describedby="searchMessage">
+          <button type="submit" class="btn" id="searchBtn">Search</button>
+        </div>
+      </form>
+      <div id="searchMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. browse: tabs for the search results and the predefined collection -->
+    <section id="browseSection" class="panel" aria-label="Browse books">
+      <div class="browse-bar">
+        <div class="tabs" role="tablist" aria-label="Book lists">
+          <button type="button" class="tab" role="tab" id="tabSearch" aria-controls="searchPanel" aria-selected="true">Search Results</button>
+          <button type="button" class="tab" role="tab" id="tabCollection" aria-controls="collectionPanel" aria-selected="false" tabindex="-1">Science Fiction Books</button>
+        </div>
+        <div class="layout-switch" role="group" aria-label="Choose a layout">
+          <span class="layout-label" aria-hidden="true">View:</span>
+          <button type="button" class="layout-btn" data-layout="grid" aria-pressed="true"><span class="icon icon-grid" aria-hidden="true"></span>Grid View</button>
+          <button type="button" class="layout-btn" data-layout="list" aria-pressed="false"><span class="icon icon-list" aria-hidden="true"></span>List View</button>
+        </div>
+      </div>
+
+      <!-- search results tab -->
+      <div id="searchPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabSearch">
+        <h2 class="sr-only">Search Results</h2>
+        <p id="resultsInfo" class="muted" aria-live="polite">Search for a book above to see results here.</p>
+        <ul id="results" class="book-list grid"></ul>
+        <nav id="pagination" class="pagination" aria-label="Search results pages" hidden></nav>
+        <p id="pageStatus" class="sr-only" aria-live="polite"></p>
+      </div>
+
+      <!-- predefined collection tab -->
+      <div id="collectionPanel" class="tab-panel" role="tabpanel" aria-labelledby="tabCollection" hidden>
+        <h2 class="sr-only">Science Fiction Books</h2>
+        <p class="muted">A predefined collection loaded from the Open Library Subjects API (subject: science fiction). Searching never changes it.</p>
+        <div id="collectionMessage" role="status" aria-live="polite"></div>
+        <ul id="collection" class="book-list grid"></ul>
+      </div>
+    </section>
+
+    <!-- 3. selected book details (shared by both tabs) -->
+    <section id="detailsSection" class="panel" aria-labelledby="detailsHeading">
+      <h2 id="detailsHeading" tabindex="-1">Selected Book Details</h2>
+      <div id="details" aria-live="polite">
+        <p class="muted">Select a book from the search results or the Science Fiction collection to see its details here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Library | Made by James | Kennesaw State University</p>
+    <p>Book data and covers from <a href="https://openlibrary.org">Open Library</a></p>
+  </footer>
+
+  <!-- ======================================================================
+       Mustache.js templates
+       The HTML for the dynamic parts of the page lives here, not in the JavaScript.
+       {{name}} prints a value (Mustache escapes it, so API text is safe),
+       {{#name}}...{{/name}} shows a block when the value exists (or loops over a list),
+       {{^name}}...{{/name}} shows a block when the value is missing (used for fallbacks),
+       {{> name}} reuses another template (a "partial").
+       ====================================================================== -->
+
+  <!-- cover picture, reused by the book cards and the details section -->
+  <script type="text/x-mustache" id="tpl-cover">
+    {{#coverUrl}}<img class="cover" src="{{coverUrl}}" alt="Cover of {{title}}" data-title="{{title}}" loading="lazy">{{/coverUrl}}
+    {{^coverUrl}}<img class="cover" src="../images/no-cover.svg" alt="No cover available for {{title}}">{{/coverUrl}}
+  </script>
+
+  <!-- one book. used by the search results AND the collection, in Grid View and List View -->
+  <script type="text/x-mustache" id="tpl-book-card">
+    <li>
+      <button type="button" class="book-card" data-list="{{listName}}" data-index="{{index}}" aria-pressed="{{#selected}}true{{/selected}}{{^selected}}false{{/selected}}">
+        <span class="card-cover">{{> cover}}</span>
+        <span class="card-text">
+          <span class="card-title">{{title}}</span>
+          <span class="card-author">{{#authorText}}{{authorText}}{{/authorText}}{{^authorText}}Author unavailable{{/authorText}}</span>
+          {{#isList}}
+          <span class="card-meta">
+            <span>{{#year}}First published {{year}}{{/year}}{{^year}}Publication year unavailable{{/year}}</span>
+            <span>{{#editions}}{{editions}} edition{{#manyEditions}}s{{/manyEditions}}{{/editions}}{{^editions}}Edition count unavailable{{/editions}}</span>
+            {{#ratingText}}<span>Rating {{ratingText}}</span>{{/ratingText}}
+          </span>
+          {{/isList}}
+          {{^isList}}{{#year}}<span class="card-year">{{year}}</span>{{/year}}{{/isList}}
+        </span>
+        <span class="sr-only">, show details</span>
+      </button>
+    </li>
+  </script>
+
+  <!-- a whole list of books (search results page or collection) -->
+  <script type="text/x-mustache" id="tpl-book-list">
+    {{#books}}{{> book-card}}{{/books}}
+  </script>
+
+  <!-- the line above the search results -->
+  <script type="text/x-mustache" id="tpl-results-info">
+    Results for <b>"{{term}}"</b> &middot; {{foundText}} books found on Open Library, the first {{accessible}} can be viewed. Click a book to see its details.
+  </script>
+
+  <!-- page indicator and page buttons -->
+  <script type="text/x-mustache" id="tpl-pagination">
+    <p class="page-indicator">Page {{page}} of {{totalPages}}</p>
+    <div class="page-buttons">
+      <button type="button" class="page-btn page-step" data-page="{{prevPage}}" aria-label="Previous page" {{^hasPrev}}disabled{{/hasPrev}}>&lsaquo; Previous</button>
+      {{#pages}}
+      <button type="button" class="page-btn" data-page="{{number}}" aria-label="Page {{number}}" {{#current}}aria-current="page"{{/current}}>{{number}}</button>
+      {{/pages}}
+      <button type="button" class="page-btn page-step" data-page="{{nextPage}}" aria-label="Next page" {{^hasNext}}disabled{{/hasNext}}>Next &rsaquo;</button>
+    </div>
+    <p class="muted">Showing {{first}}&ndash;{{last}} of {{accessible}} accessible results.</p>
+  </script>
+
+  <!-- messages: loading, validation, no results, errors, empty collection -->
+  <script type="text/x-mustache" id="tpl-message">
+    <div class="message {{type}}">
+      <p{{#loading}} class="loading"{{/loading}}>{{#heading}}<b>{{heading}}</b> {{/heading}}{{text}}</p>
+      {{#retryId}}<button type="button" class="btn" id="{{retryId}}">Try again</button>{{/retryId}}
+    </div>
+  </script>
+
+  <!-- selected book details -->
+  <script type="text/x-mustache" id="tpl-book-details">
+    <article class="details-box">
+      <div class="details-cover">{{> cover}}</div>
+      <div class="details-text">
+        <h3>{{title}}</h3>
+        {{#subtitle}}<p class="muted subtitle">{{subtitle}}</p>{{/subtitle}}
+
+        <dl class="info">
+          <dt>Work ID</dt>
+          <dd>{{workId}}</dd>
+          <dt>{{authorLabel}}</dt>
+          <dd>{{#authorText}}{{authorText}}{{/authorText}}{{^authorText}}<span class="muted">Author information unavailable</span>{{/authorText}}</dd>
+          <dt>First published</dt>
+          <dd>{{#published}}{{published}}{{/published}}{{^published}}<span class="muted">Publication information unavailable</span>{{/published}}</dd>
+          <dt>Editions</dt>
+          <dd>{{#editions}}{{editions}}{{/editions}}{{^editions}}<span class="muted">Edition information unavailable</span>{{/editions}}</dd>
+          <dt>Language</dt>
+          <dd>{{#languageText}}{{languageText}}{{/languageText}}{{^languageText}}<span class="muted">Language information unavailable</span>{{/languageText}}</dd>
+          <dt>Rating</dt>
+          <dd>{{#ratingText}}{{ratingText}}{{/ratingText}}{{^ratingText}}<span class="muted">No ratings available</span>{{/ratingText}}</dd>
+        </dl>
+
+        <h4>Description</h4>
+        {{#description}}<p class="description">{{description}}</p>{{/description}}
+        {{^description}}<p class="muted">No description is available for this book on Open Library.</p>{{/description}}
+
+        <h4>Subjects</h4>
+        {{#hasSubjects}}
+        <ul class="subjects">
+          {{#subjects}}<li>{{.}}</li>{{/subjects}}
+        </ul>
+        {{#moreSubjects}}<p class="muted">Showing the first {{shownSubjects}} of {{totalSubjects}} subjects.</p>{{/moreSubjects}}
+        {{/hasSubjects}}
+        {{^hasSubjects}}<p class="muted">No subjects are listed for this book.</p>{{/hasSubjects}}
+
+        <p class="details-links">
+          <a class="ol-link" href="{{olUrl}}" target="_blank" rel="noopener">View {{title}} on Open Library<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="back-link" href="#browseSection">Back to {{fromLabel}}</a>
+        </p>
+      </div>
+    </article>
+  </script>
+
+  <!-- libraries: jQuery for AJAX and Mustache.js for the templates -->
+  <script src="https://code.jquery.com/jquery-3.8.0.min.js"
+          integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4="
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mustache@4.2.0/mustache.min.js"
+          integrity="sha384-WASZCYHGuIg0bwkJEH65mhmbKS1x4/VKI2bzElPKmL5B3e0UaH45nIdqOm+BUuRA"
+          crossorigin="anonymous"></script>
+
+  <script src="js/api.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/details.js"></script>
+  <script src="js/collection.js"></script>
+  <script>
+    // message if jQuery or Mustache.js could not be downloaded
+    if (!window.jQuery || !window.Mustache) {
+      document.getElementById("searchMessage").textContent = "The page could not load its libraries (jQuery or Mustache.js). Please check your internet connection and refresh the page.";
+      document.getElementById("searchMessage").className = "message error";
+    }
+  </script>
+</body>
+</html>

@@ -34,6 +34,7 @@ Live site: https://mjames13.github.io/library-management/
 | `milestone1/` | Milestone 1 JSON pages and the two provided JSON files |
 | `milestone2/` | Milestone 2 Open Library API app (Book Search, Book Details, My Bookshelf) |
 | `milestone3/` | Milestone 3 AJAX single-page app (jQuery) |
+| `milestone4/` | Milestone 4 improved single-page app (jQuery AJAX + Mustache.js) |
 | `css/style.css` | Styles (KSU black and gold) |
 | `js/utils.js` | Small helper functions |
 | `js/api.js` | All Open Library API calls |
@@ -52,6 +53,11 @@ Live site: https://mjames13.github.io/library-management/
 - `milestone3/index.html` - one page with search, 10-book pages (up to 50 results), selected-book details and a Science Fiction collection.
 - All Open Library requests use jQuery AJAX (`$.ajax`) in `milestone3/js/api.js`.
 - `js/app.js` (state), `js/search.js` (search + pagination), `js/details.js` (book details), `js/collection.js` (Subjects API collection).
+
+## Milestone 4: Improved SPA with Mustache.js
+- `milestone4/index.html` - one page with the search, Search Results and Science Fiction Books tabs, Grid View / List View, pagination (10 per page, up to 50 results) and a shared book details section.
+- The Mustache.js templates are `<script type="text/x-mustache">` blocks at the bottom of `milestone4/index.html` (cover, book card, book list, results line, pagination, message, book details).
+- `js/templates.js` renders the templates, `js/api.js` makes the jQuery AJAX requests, and `js/app.js`, `js/search.js`, `js/details.js` and `js/collection.js` prepare the API data for the templates.
 
 ## Run it
 Open `index.html` in a browser, or use the GitHub Pages link above. No install needed.
