@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milestone 1 - single book details loaded from an Open Library JSON file with jQuery.">
+  <title>Single Book Details | My Library</title>
+
+  <style>
+    /* ===== page style (KSU black and gold, same as the main site) ===== */
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f2f2f2;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    nav {
+      background-color: #231f20;
+      border-bottom: 4px solid #ffc629;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav .logo {
+      color: #ffc629;
+      font-size: 22px;
+      font-weight: bold;
+      font-family: Georgia, serif;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      background-color: #ffc629;
+      color: #231f20;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #231f20;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px #ffc629;
+    }
+
+    nav a:focus-visible {
+      outline-color: #ffc629;
+      box-shadow: none;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      color: #231f20;
+    }
+
+    h1:after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: #ffc629;
+      margin-top: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      border-bottom: 2px solid #ffc629;
+      padding-bottom: 4px;
+      margin-top: 30px;
+    }
+
+    .intro {
+      color: #555;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .muted {
+      color: #595959;
+    }
+
+    /* top part: cover on the left, main info on the right */
+    .book-top {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .main-cover {
+      width: 220px;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .book-main {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .book-main h2 {
+      font-size: 30px;
+      border: none;
+      margin: 0 0 5px;
+      padding: 0;
+    }
+
+    .byline {
+      font-size: 17px;
+      margin-top: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #ffc629;
+      color: #231f20;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #231f20;
+      color: #ffc629;
+    }
+
+    a {
+      color: #231f20;
+      text-decoration-color: #c99700;
+      text-decoration-thickness: 2px;
+    }
+
+    /* label / value list */
+    dl.details {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 8px 15px;
+      margin: 0;
+    }
+
+    dl.details dt {
+      font-weight: bold;
+    }
+
+    dl.details dd {
+      margin: 0;
+    }
+
+    .not-available {
+      color: #595959;
+      font-style: italic;
+    }
+
+    blockquote {
+      margin: 0;
+      padding: 12px 20px;
+      background-color: #fffbea;
+      border-left: 5px solid #ffc629;
+      font-family: Georgia, serif;
+      font-size: 18px;
+    }
+
+    .covers {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .covers img {
+      width: 110px;
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    ul.plain {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .message {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .error {
+      background-color: #fbe3e0;
+      border: 1px solid #e8b4ad;
+      border-radius: 6px;
+    }
+
+    .source-note {
+      font-size: 14px;
+      color: #595959;
+      margin-top: 25px;
+    }
+
+    footer {
+      background-color: #231f20;
+      border-top: 4px solid #ffc629;
+      color: #b0b3b2;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #ffc629;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        padding: 12px 15px;
+      }
+
+      .main-cover {
+        width: 160px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .book-top > div:first-child {
+        width: 100%;
+      }
+
+      dl.details {
+        grid-template-columns: 1fr;
+      }
+
+      dl.details dd {
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Main menu">
+    <div class="logo">My Library</div>
+    <ul>
+      <li><a href="../index.html#home">Home</a></li>
+      <li><a href="../index.html#discover">Discover Books</a></li>
+      <li><a href="single-book.html" aria-current="page">Single Book JSON</a></li>
+      <li><a href="search-results.html">Search Results JSON</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Single Book Details</h1>
+    <p class="intro">Milestone 1: this page reads the file <b>openlibrary-book.json</b> with jQuery and shows the book information below.</p>
+
+    <div id="book" class="box" aria-live="polite">
+      <p class="message">Loading book information...</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Library | Made by James | Kennesaw State University</p>
+    <p>Book data and covers from <a href="https://openlibrary.org">Open Library</a></p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.8.0.min.js"
+          integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4="
+          crossorigin="anonymous"></script>
+
+  <script>
+    // single-book page - loads openlibrary-book.json with jQuery and shows it
+
+    var BOOK_FILE = "openlibrary-book.json";
+    var NO_COVER = "../images/no-cover.svg";
+    var OPEN_LIBRARY = "https://openlibrary.org";
+
+    // a few language codes that Open Library uses
+    var LANGUAGES = { eng: "English", spa: "Spanish", fre: "French", ger: "German", ita: "Italian" };
+
+    // show "Not available" in grey when a value is missing
+    function notAvailable() {
+      return $("<span class='not-available'>").text("Not available");
+    }
+
+    // check if a value is missing or empty (works for text, arrays and objects)
+    function isMissing(value) {
+      if (value === undefined || value === null || value === "") {
+        return true;
+      }
+      if (Array.isArray(value)) {
+        return value.length == 0;
+      }
+      if (typeof value == "object") {
+        return $.isEmptyObject(value);
+      }
+      return false;
+    }
+
+    // some values are nested like { "type": "/type/text", "value": "..." }
+    function getText(value) {
+      if (value && typeof value == "object" && value.value !== undefined) {
+        return value.value;
+      }
+      return value;
+    }
+
+    // add one row to a label / value list
+    function addRow(list, label, value) {
+      var dd = $("<dd>");
+      if (isMissing(value)) {
+        dd.append(notAvailable());
+      } else if (value instanceof jQuery) {
+        dd.append(value);
+      } else if (Array.isArray(value)) {
+        dd.text(value.join(", "));
+      } else {
+        dd.text(value);
+      }
+      list.append($("<dt>").text(label), dd);
+    }
+
+    // make a link that opens in a new tab
+    function makeLink(url, text) {
+      return $("<a>").attr({ href: url, target: "_blank", rel: "noopener" }).text(text);
+    }
+
+    // take "/authors/OL34184A" and give back "OL34184A"
+    function lastPart(key) {
+      return String(key).split("/").pop();
+    }
+
+    function coverUrl(id, size) {
+      return "https://covers.openlibrary.org/b/id/" + id + "-" + size + ".jpg";
+    }
+
+    // cover image with a backup picture if it does not load
+    function coverImage(id, size, alt, className) {
+      var img = $("<img>").addClass(className).attr("alt", alt);
+      img.on("error", function () {
+        $(this).off("error").attr({ src: NO_COVER, alt: "No cover available" });
+      });
+      img.attr("src", id ? coverUrl(id, size) : NO_COVER);
+      return img;
+    }
+
+    function formatDate(dateObject) {
+      var text = getText(dateObject);
+      if (isMissing(text)) {
+        return null;
+      }
+      var date = new Date(text);
+      if (isNaN(date)) {
+        return text;
+      }
+      return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    }
+
+    function showBook(book) {
+      var box = $("#book").empty();
+      var title = book.title || "Untitled";
+
+      // covers is an array. -1 means "no cover", so only keep real ids
+      var covers = [];
+      $.each(book.covers || [], function (i, id) {
+        if (typeof id == "number" && id > 0) {
+          covers.push(id);
+        }
+      });
+
+      // authors is an array of objects like { "key": "/authors/OL34184A" }
+      var authorLinks = $("<span>");
+      $.each(book.authors || [], function (i, author) {
+        if (author && author.key) {
+          if (i > 0) {
+            authorLinks.append(", ");
+          }
+          var id = lastPart(author.key);
+          authorLinks.append(makeLink(OPEN_LIBRARY + author.key, "Author record " + id + " on Open Library"));
+        }
+      });
+
+      // ---- top part ----
+      var top = $("<div class='book-top'>");
+      var coverText = "Cover of " + title;
+      if (book.publishers && book.publishers.length > 0) {
+        coverText += ", " + book.publishers[0] + " edition";
+      }
+      top.append($("<div>").append(coverImage(covers[0], "L", covers.length ? coverText : "No cover available for " + title, "main-cover")));
+
+      var main = $("<div class='book-main'>");
+      main.append($("<h2>").text(title));
+      if (book.subtitle) {
+        main.append($("<p class='muted'>").text(book.subtitle));
+      }
+      var byline = $("<p class='byline'>").text("Author: ");
+      if (authorLinks.children().length > 0) {
+        byline.append(authorLinks);
+      } else {
+        byline.append(notAvailable());
+      }
+      main.append(byline);
+
+      if (!isMissing(book.contributions)) {
+        main.append($("<p>").text("Contributors: " + book.contributions.join(", ")));
+      }
+      main.append($("<p>").text((book.publishers ? book.publishers.join(", ") : "Publisher not available") +
+        " · " + (book.publish_date || "Publication date not available")));
+
+      if (book.key) {
+        main.append(makeLink(OPEN_LIBRARY + book.key, "View " + title + " on Open Library").addClass("btn"));
+      }
+      top.append(main);
+      box.append(top);
+
+      // ---- first sentence (nested object) ----
+      box.append($("<h2>").text("First sentence"));
+      var firstSentence = getText(book.first_sentence);
+      if (isMissing(firstSentence)) {
+        box.append($("<p>").append(notAvailable()));
+      } else {
+        box.append($("<blockquote>").text(firstSentence));
+      }
+
+      // ---- main details ----
+      box.append($("<h2>").text("Book details"));
+      var details = $("<dl class='details'>");
+      addRow(details, "Title", book.title);
+      addRow(details, "Publisher", book.publishers);
+      addRow(details, "Publication date", book.publish_date);
+      addRow(details, "Number of pages", book.number_of_pages);
+      addRow(details, "ISBN-10", book.isbn_10);
+      addRow(details, "ISBN-13", book.isbn_13);
+
+      // languages is an array of objects like { "key": "/languages/eng" }
+      var languages = [];
+      $.each(book.languages || [], function (i, lang) {
+        var code = lastPart(lang.key);
+        languages.push(LANGUAGES[code] ? LANGUAGES[code] + " (" + code + ")" : code);
+      });
+      addRow(details, "Language", languages);
+      addRow(details, "Physical format", book.physical_format);
+      addRow(details, "Edition", book.edition_name);
+      box.append(details);
+
+      // ---- identifiers and links ----
+      box.append($("<h2>").text("Identifiers and links"));
+      var ids = $("<dl class='details'>");
+      addRow(ids, "Open Library edition", book.key ? makeLink(OPEN_LIBRARY + book.key, lastPart(book.key)) : null);
+
+      var works = $("<span>");
+      $.each(book.works || [], function (i, work) {
+        if (i > 0) {
+          works.append(", ");
+        }
+        works.append(makeLink(OPEN_LIBRARY + work.key, lastPart(work.key)));
+      });
+      addRow(ids, "Open Library work", works.children().length ? works : null);
+      addRow(ids, "Internet Archive ID", book.ocaid ? makeLink("https://archive.org/details/" + encodeURIComponent(book.ocaid), book.ocaid + " on Internet Archive") : null);
+
+      // identifiers is an object where every value is an array, like { "goodreads": ["1507552"] }
+      var idLinks = {
+        goodreads: "https://www.goodreads.com/book/show/",
+        librarything: "https://www.librarything.com/work/"
+      };
+      if (isMissing(book.identifiers)) {
+        addRow(ids, "Other identifiers", null);
+      } else {
+        $.each(book.identifiers, function (site, values) {
+          var name = site.charAt(0).toUpperCase() + site.slice(1);
+          var cell = $("<span>");
+          $.each(values, function (i, value) {
+            if (i > 0) {
+              cell.append(", ");
+            }
+            if (idLinks[site]) {
+              cell.append(makeLink(idLinks[site] + encodeURIComponent(value), value + " on " + name));
+            } else {
+              cell.append(document.createTextNode(value));
+            }
+          });
+          addRow(ids, name + " ID", cell);
+        });
+      }
+
+      // classifications is an object, it can be empty
+      if (isMissing(book.classifications)) {
+        addRow(ids, "Classifications", null);
+      } else {
+        $.each(book.classifications, function (name, values) {
+          addRow(ids, name, values);
+        });
+      }
+      box.append(ids);
+
+      // ---- other covers ----
+      box.append($("<h2>").text("Other covers"));
+      if (covers.length > 1) {
+        var gallery = $("<div class='covers'>");
+        for (var c = 1; c < covers.length; c++) {
+          gallery.append(coverImage(covers[c], "M", "Another cover of " + title + " (cover " + (c + 1) + ")", ""));
+        }
+        box.append(gallery);
+      } else {
+        box.append($("<p>").append(notAvailable()));
+      }
+
+      // ---- record information ----
+      box.append($("<h2>").text("Record information"));
+      var record = $("<dl class='details'>");
+      addRow(record, "Record type", book.type ? lastPart(book.type.key) : null);
+      addRow(record, "Revision", book.revision);
+      addRow(record, "Created", formatDate(book.created));
+      addRow(record, "Last modified", formatDate(book.last_modified));
+
+      // long arrays go inside a "details" box so the page stays short
+      function arrayList(items, label) {
+        if (isMissing(items)) {
+          return null;
+        }
+        var box2 = $("<details>").append($("<summary>").text(items.length + " " + label));
+        var ul = $("<ul class='plain'>");
+        $.each(items, function (i, item) {
+          ul.append($("<li>").text(item));
+        });
+        return box2.append(ul);
+      }
+      addRow(record, "Source records", arrayList(book.source_records, "source records"));
+      addRow(record, "Local IDs", arrayList(book.local_id, "library IDs"));
+      box.append(record);
+
+      box.append($("<p class='source-note'>").text("Data loaded from " + BOOK_FILE + " using jQuery $.getJSON(). Cover images from the Open Library Covers API."));
+      document.title = title + " | Single Book Details";
+    }
+
+    function showError(message) {
+      $("#book").empty().append(
+        $("<div class='message error' role='alert'>").append(
+          $("<p>").html("<b>Sorry, the book could not be loaded.</b>"),
+          $("<p>").text(message)
+        )
+      );
+    }
+
+    // load the JSON file when the page is ready
+    $(function () {
+      $.getJSON(BOOK_FILE)
+        .done(function (data) {
+          if (!data || typeof data != "object") {
+            showError("The JSON file is empty or not in the right format.");
+            return;
+          }
+          showBook(data);
+        })
+        .fail(function (xhr, status, error) {
+          console.log("Could not load " + BOOK_FILE, status, error);
+          showError("Could not read " + BOOK_FILE + " (" + (error || status) + ").");
+        });
+    });
+  </script>
+
+  <!-- message if jQuery could not be downloaded -->
+  <script>
+    if (!window.jQuery) {
+      document.getElementById("book").innerHTML = "<p class='message error' role='alert'>jQuery could not be loaded. Please check your internet connection and refresh the page.</p>";
+    }
+  </script>
+</body>
+</html>

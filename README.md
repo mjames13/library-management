@@ -20,13 +20,18 @@ Live site: https://mjames13.github.io/library-management/
 - All data from Open Library is loaded with `fetch` (AJAX) and shown without reloading the page.
 - Tabs use the part of the link after `#` (for example `#bookshelf`), so the back button works.
 - My Bookshelf and Library Management are saved separately in the browser with localStorage.
-- `data/sample-book.json` (one book) and `data/sample-search.json` (search results) are saved Open Library JSON
-  files that can be shown from the Discover page or imported into My Bookshelf.
+- The home page (`#home`) has the course information, Lab Work and Individual Project Milestone links.
+
+## Milestone 1: JSON Data Display
+- `milestone1/single-book.html` reads `milestone1/openlibrary-book.json` and shows one book.
+- `milestone1/search-results.html` reads `milestone1/openlibrary-search.json` ("modern web" search) and loops through the `docs` array.
+- Both pages use jQuery (`$.getJSON`, `$.each`) with the CSS and JavaScript inside each page.
 
 ## Files
 | File | What it does |
 |---|---|
 | `index.html` | The whole app (all tabs) |
+| `milestone1/` | Milestone 1 JSON pages and the two provided JSON files |
 | `css/style.css` | Styles (KSU black and gold) |
 | `js/utils.js` | Small helper functions |
 | `js/api.js` | All Open Library API calls |

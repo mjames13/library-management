@@ -782,6 +782,10 @@ nav ul li a:hover .badge {
   word-break: break-word;
 }
 
+.link-list li {
+  margin-bottom: 6px;
+}
+
 .sample-data summary {
   cursor: pointer;
   font-weight: bold;

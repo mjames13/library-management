@@ -2,6 +2,7 @@
 // the typing effect and the contact form
 
 var VIEWS = {
+  home: "Home",
   discover: "Discover Books",
   bookshelf: "My Bookshelf",
   manage: "Library Management",
@@ -13,7 +14,7 @@ var VIEWS = {
 function showView(moveFocus) {
   var name = location.hash.replace("#", "");
   if (!VIEWS[name]) {
-    name = "discover";
+    name = "home";
   }
 
   for (var view in VIEWS) {

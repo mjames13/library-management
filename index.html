@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="My Library - search Open Library, save books to your bookshelf and manage a small library.">
-  <title>Discover Books | My Library</title>
+  <title>Home | My Library</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,6 +14,7 @@
   <nav aria-label="Main menu">
     <div class="logo">My Library</div>
     <ul>
+      <li><a href="#home" data-view="home">Home</a></li>
       <li><a href="#discover" data-view="discover">Discover Books</a></li>
       <li><a href="#bookshelf" data-view="bookshelf">My Bookshelf <span class="badge" id="shelfBadge">0</span></a></li>
       <li><a href="#manage" data-view="manage">Library Management</a></li>
@@ -23,6 +24,54 @@
   </nav>
 
   <main id="main" class="content" tabindex="-1">
+
+    <!-- ========== HOME (project homepage) ========== -->
+    <section id="view-home" class="view" aria-labelledby="homeTitle">
+      <h1 id="homeTitle" tabindex="-1">My Library</h1>
+      <p class="intro">Web development project by <b>James</b></p>
+
+      <div class="box">
+        <h2>About this website</h2>
+        <p>My Library is a book website made with HTML, CSS and JavaScript. You can search millions of real books from Open Library, save books to your own bookshelf, and manage a small library where books are issued and returned.</p>
+        <a href="#discover" class="btn">Start discovering books</a>
+      </div>
+
+      <div class="box">
+        <h2>Course information</h2>
+        <dl class="info-list">
+          <dt>Course</dt>
+          <dd>IT 4403: Adv Web and Mobile App</dd>
+          <dt>Section</dt>
+          <dd>W01 (85564), Fall Semester 2026</dd>
+          <dt>College</dt>
+          <dd>College of Computing and Software Engineering (CCSE)</dd>
+          <dt>University</dt>
+          <dd>Kennesaw State University</dd>
+        </dl>
+        <p><a href="https://www.kennesaw.edu/ccse/academics/information-technology/" target="_blank" rel="noopener">Visit the CCSE Department of Information Technology website</a></p>
+      </div>
+
+      <div class="box">
+        <h2>Lab Work</h2>
+        <p class="muted">Links to my completed course labs will be added here.</p>
+      </div>
+
+      <div class="box">
+        <h2>Individual Project Milestone</h2>
+        <h3 class="small-title">Milestone 1: JSON Data Display</h3>
+        <ul class="link-list">
+          <li><a href="milestone1/single-book.html">Single book details page</a> - shows one book from openlibrary-book.json</li>
+          <li><a href="milestone1/search-results.html">Book search results page</a> - shows the "modern web" results from openlibrary-search.json</li>
+        </ul>
+        <h3 class="small-title">Project application</h3>
+        <ul class="link-list">
+          <li><a href="#discover">Discover Books</a> - live Open Library search</li>
+          <li><a href="#bookshelf">My Bookshelf</a> - saved books with CSV and JSON export</li>
+          <li><a href="#manage">Library Management</a> - add, issue and return books</li>
+        </ul>
+        <p><a href="https://github.com/mjames13/library-management" target="_blank" rel="noopener">View the source code on GitHub</a></p>
+      </div>
+    </section>
 
     <!-- ========== DISCOVER BOOKS (Open Library search) ========== -->
     <section id="view-discover" class="view" aria-labelledby="discoverTitle">
@@ -103,10 +152,10 @@
       </div>
 
       <details class="box sample-data">
-        <summary>Sample JSON data (saved files)</summary>
-        <p>These buttons load book data saved as JSON files in this project and show it with the same layout as the live search. Data was taken from the Open Library API.</p>
-        <button type="button" class="small-btn" id="sampleBookBtn">Load single book JSON</button>
-        <button type="button" class="small-btn" id="sampleSearchBtn">Load search results JSON</button>
+        <summary>Saved JSON data (Milestone 1 files)</summary>
+        <p>Book data saved as JSON files in this project. You can open the Milestone 1 pages, or show the saved "modern web" search results here with the same layout as the live search.</p>
+        <p><a href="milestone1/single-book.html">Open the single book page</a> | <a href="milestone1/search-results.html">Open the search results page</a></p>
+        <button type="button" class="small-btn" id="sampleSearchBtn">Show saved "modern web" results here</button>
       </details>
     </section>
 

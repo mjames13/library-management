@@ -571,11 +571,11 @@ function updateJsonBox() {
 // show our saved JSON files with the same layout as the live search
 async function loadSampleSearch() {
   try {
-    var data = await getLocalJSON("data/sample-search.json");
+    var data = await getLocalJSON("milestone1/openlibrary-search.json");
     requestNumber++; // stop any running search from replacing this
     lastResponse = data;
     totalFound = Array.isArray(data.docs) ? data.docs.length : 0;
-    searchState.label = "the saved file sample-search.json";
+    searchState.label = "\"modern web\" from the saved file openlibrary-search.json";
     document.getElementById("browseInfo").hidden = true;
     statusBox.innerHTML = "";
     loadedDocs = [];
@@ -585,16 +585,6 @@ async function loadSampleSearch() {
     resultInfo.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
     showError("Could not read the sample JSON file. " + err.message, false);
-  }
-}
-
-async function loadSampleBook() {
-  try {
-    var work = await getLocalJSON("data/sample-book.json");
-    openDetails(work.key, { title: work.title, cover_i: work.covers ? work.covers[0] : null }, work);
-  } catch (err) {
-    console.log("Sample file error:", err);
-    alert("Could not read the sample JSON file.");
   }
 }
 
@@ -651,7 +641,6 @@ document.getElementById("jsonBtn").addEventListener("click", function () {
 });
 
 document.getElementById("sampleSearchBtn").addEventListener("click", loadSampleSearch);
-document.getElementById("sampleBookBtn").addEventListener("click", loadSampleBook);
 
 // one click handler for buttons inside results, bookshelf and the popup
 function handleBookButtons(e) {
