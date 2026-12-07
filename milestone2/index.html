@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milestone 2 - search Open Library for books.">
+  <title>Book Search | My Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav aria-label="Main menu">
+    <div class="logo">My Library</div>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="bookshelf.html">My Bookshelf</a></li>
+      <li><a href="../index.html#home">Project Homepage</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Book Search</h1>
+    <p class="intro">Milestone 2: search for books with the live Open Library API. Results are shown 10 per page, up to 60 results.</p>
+
+    <form id="searchForm" class="box search-form" role="search" novalidate>
+      <label for="searchText">Search for books by title, author or keyword</label>
+      <div class="search-row">
+        <input type="search" id="searchText" name="q" placeholder="e.g. modern web" autocomplete="off">
+        <button type="submit" class="btn">Search</button>
+      </div>
+      <p class="hint">Click a book title to see its details.</p>
+    </form>
+
+    <div id="searchMessage" class="message" role="status" aria-live="polite"></div>
+    <p id="resultInfo" class="result-info" aria-live="polite"></p>
+    <ol id="results" class="book-list"></ol>
+
+    <div id="pagination" class="pagination" hidden>
+      <button type="button" class="btn btn-small" id="prevBtn">&larr; Previous</button>
+      <label for="pageSelect">Page selection:</label>
+      <select id="pageSelect"></select>
+      <span id="pageText" aria-live="polite"></span>
+      <button type="button" class="btn btn-small" id="nextBtn">Next &rarr;</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Library | Made by James | Kennesaw State University</p>
+    <p>Book data and covers from <a href="https://openlibrary.org">Open Library</a></p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

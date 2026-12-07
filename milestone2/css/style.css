@@ -1,0 +1,442 @@
+/* Milestone 2 - Open Library API application
+   colors: KSU black #231f20, gold #ffc629, grey #595959 */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* ---------- navigation ---------- */
+nav {
+  background-color: #231f20;
+  border-bottom: 4px solid #ffc629;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav .logo {
+  color: #ffc629;
+  font-size: 22px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: #ffc629;
+  color: #231f20;
+}
+
+/* keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #231f20;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffc629;
+}
+
+nav a:focus-visible {
+  outline-color: #ffc629;
+  box-shadow: none;
+}
+
+/* ---------- page layout ---------- */
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+  color: #231f20;
+}
+
+h1:after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: #ffc629;
+  margin-top: 8px;
+}
+
+h2 {
+  border-bottom: 2px solid #ffc629;
+  padding-bottom: 4px;
+  font-size: 20px;
+  margin-top: 28px;
+}
+
+.intro {
+  color: #555;
+}
+
+.box {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+}
+
+a {
+  color: #231f20;
+  text-decoration-color: #c99700;
+  text-decoration-thickness: 2px;
+}
+
+.muted {
+  color: #595959;
+}
+
+/* ---------- buttons and form ---------- */
+.btn {
+  display: inline-block;
+  background-color: #ffc629;
+  color: #231f20;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+  background-color: #231f20;
+  color: #ffc629;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.search-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.search-row input {
+  flex: 1;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #595959;
+  margin: 6px 0 0;
+}
+
+/* ---------- messages ---------- */
+.message {
+  padding: 15px 20px;
+  border-radius: 6px;
+  margin: 15px 0;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message.error {
+  background-color: #fbe3e0;
+  border: 1px solid #e8b4ad;
+}
+
+.message.info {
+  background-color: #fffbea;
+  border: 1px solid #f0dc9c;
+}
+
+.loading {
+  text-align: center;
+  color: #595959;
+}
+
+/* ---------- search result list ---------- */
+.result-info {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.book-item {
+  display: flex;
+  gap: 15px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  transition: box-shadow 0.2s;
+}
+
+.book-item:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.book-item img {
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.book-item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-family: Georgia, serif;
+}
+
+.book-item p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.number {
+  color: #595959;
+  font-weight: normal;
+}
+
+/* ---------- pagination ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* display: flex above would override the hidden attribute, so hide it again */
+.pagination[hidden] {
+  display: none;
+}
+
+.pagination label {
+  font-weight: bold;
+}
+
+.pagination select {
+  padding: 6px 10px;
+  font-size: 15px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+/* ---------- book details page ---------- */
+.details-top {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.details-cover {
+  width: 220px;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.details-main {
+  flex: 1;
+  min-width: 250px;
+}
+
+.details-main h2 {
+  border: none;
+  font-size: 30px;
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+dl.info {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 6px 15px;
+  margin: 10px 0 15px;
+}
+
+dl.info dt {
+  font-weight: bold;
+}
+
+dl.info dd {
+  margin: 0;
+}
+
+.description {
+  white-space: pre-line;
+}
+
+.subjects {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subjects li {
+  background-color: #fffbea;
+  border: 1px solid #f0dc9c;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+/* ---------- bookshelf page ---------- */
+.shelf {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+.shelf-book {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shelf-book:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.shelf-book img {
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.shelf-book h2 {
+  border: none;
+  font-size: 17px;
+  margin: 10px 0 4px;
+  padding: 0;
+}
+
+.shelf-book p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+/* ---------- footer ---------- */
+footer {
+  background-color: #231f20;
+  border-top: 4px solid #ffc629;
+  color: #b0b3b2;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #ffc629;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 700px) {
+  nav {
+    padding: 12px 15px;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .details-cover {
+    width: 160px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .details-top > div:first-child {
+    width: 100%;
+  }
+
+  dl.info {
+    grid-template-columns: 1fr;
+  }
+
+  dl.info dd {
+    margin-bottom: 6px;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .shelf-book img {
+    width: 110px;
+    height: 165px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
