@@ -33,6 +33,7 @@ Live site: https://mjames13.github.io/library-management/
 | `index.html` | The whole app (all tabs) |
 | `milestone1/` | Milestone 1 JSON pages and the two provided JSON files |
 | `milestone2/` | Milestone 2 Open Library API app (Book Search, Book Details, My Bookshelf) |
+| `milestone3/` | Milestone 3 AJAX single-page app (jQuery) |
 | `css/style.css` | Styles (KSU black and gold) |
 | `js/utils.js` | Small helper functions |
 | `js/api.js` | All Open Library API calls |
@@ -46,6 +47,11 @@ Live site: https://mjames13.github.io/library-management/
 - `milestone2/book-details.html?id=WORK_ID` - details of one book from the Works API.
 - `milestone2/bookshelf.html` - a fixed collection of 5 books loaded by Work ID.
 - Code: `milestone2/css/style.css`, `milestone2/js/common.js`, `search.js`, `details.js`, `bookshelf.js`.
+
+## Milestone 3: AJAX Single-Page Application
+- `milestone3/index.html` - one page with search, 10-book pages (up to 50 results), selected-book details and a Science Fiction collection.
+- All Open Library requests use jQuery AJAX (`$.ajax`) in `milestone3/js/api.js`.
+- `js/app.js` (state), `js/search.js` (search + pagination), `js/details.js` (book details), `js/collection.js` (Subjects API collection).
 
 ## Run it
 Open `index.html` in a browser, or use the GitHub Pages link above. No install needed.

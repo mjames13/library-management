@@ -103,8 +103,13 @@ function getDescription(work) {
   if (d && typeof d == "object") {
     d = d.value;
   }
-  if (typeof d == "string" && d.trim() != "") {
-    return d.trim();
+  if (typeof d == "string") {
+    // some descriptions contain html tags like <h2>, so remove them and keep only the text
+    d = d.replace(/<[^>]*>/g, " ");
+    d = d.replace(/[ \t]+/g, " ").replace(/ *\r?\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    if (d != "") {
+      return d;
+    }
   }
   return null;
 }

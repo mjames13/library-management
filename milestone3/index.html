@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milestone 3 - My Library book discovery, a single-page app using jQuery AJAX and the Open Library API.">
+  <title>Book Discovery | My Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#searchSection" class="skip-link">Skip to search</a>
+
+  <header class="site-header">
+    <nav aria-label="Main menu">
+      <div class="logo">My Library</div>
+      <ul>
+        <li><a href="index.html" aria-current="page">Book Discovery</a></li>
+        <li><a href="../index.html#home">Project Homepage</a></li>
+      </ul>
+    </nav>
+    <div class="header-text">
+      <p class="tagline">Open Library Book Discovery</p>
+    </div>
+  </header>
+
+  <main>
+    <h1>Book Discovery</h1>
+    <p class="intro">Milestone 3: search Open Library, browse the results 10 at a time, and click any book to see its details on this same page. Everything loads with jQuery AJAX, without reloading the page.</p>
+
+    <!-- 1. search input -->
+    <section id="searchSection" class="panel" aria-labelledby="searchHeading">
+      <h2 id="searchHeading">Search for Books</h2>
+      <form id="searchForm" role="search" novalidate>
+        <label for="searchText">Book title or keyword</label>
+        <div class="search-row">
+          <input type="search" id="searchText" name="q" maxlength="100" placeholder="Enter book title or keyword..." autocomplete="off" aria-describedby="searchMessage">
+          <button type="submit" class="btn" id="searchBtn">Search</button>
+        </div>
+      </form>
+      <div id="searchMessage" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. search results + 3. pagination -->
+    <section id="resultsSection" class="panel" aria-labelledby="resultsHeading">
+      <h2 id="resultsHeading">Search Results</h2>
+      <p id="resultsInfo" class="muted" aria-live="polite">Search for a book above to see results here.</p>
+      <ul id="results" class="book-grid"></ul>
+
+      <nav id="pagination" class="pagination" aria-label="Search results pages" hidden>
+        <p id="pageIndicator" class="page-indicator" aria-live="polite"></p>
+        <div id="pageButtons" class="page-buttons"></div>
+        <p id="pageRange" class="muted"></p>
+      </nav>
+    </section>
+
+    <!-- 4. selected book details -->
+    <section id="detailsSection" class="panel" aria-labelledby="detailsHeading">
+      <h2 id="detailsHeading" tabindex="-1">Selected Book Details</h2>
+      <div id="details" aria-live="polite">
+        <p class="muted">Select a book from the search results or the Science Fiction collection to see its details here.</p>
+      </div>
+    </section>
+
+    <!-- 5. predefined subject collection -->
+    <section id="collectionSection" class="panel" aria-labelledby="collectionHeading">
+      <h2 id="collectionHeading">Science Fiction Books</h2>
+      <p class="muted">A predefined collection loaded from the Open Library Subjects API (subject: science fiction). It stays here no matter what you search for.</p>
+      <div id="collectionMessage" class="message" role="status" aria-live="polite"></div>
+      <ul id="collection" class="book-grid"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Library | Made by James | Kennesaw State University</p>
+    <p>Book data and covers from <a href="https://openlibrary.org">Open Library</a></p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.8.0.min.js"
+          integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4="
+          crossorigin="anonymous"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/details.js"></script>
+  <script src="js/collection.js"></script>
+  <script>
+    // message if jQuery could not be downloaded
+    if (!window.jQuery) {
+      document.getElementById("searchMessage").innerHTML = "<p class='error-text'>jQuery could not be loaded. Please check your internet connection and refresh the page.</p>";
+      document.getElementById("searchMessage").className = "message error";
+    }
+  </script>
+</body>
+</html>
