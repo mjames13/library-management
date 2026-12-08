@@ -37,7 +37,8 @@ function checkSearchTerm(term) {
   if (term == "") {
     return "<b>Please enter a search term.</b> Type a book title or keyword, for example <i>modern web</i>.";
   }
-  if (!/[a-z0-9]/i.test(term)) {
+  // \p{L} = any letter (also non-English ones like é or 日), \p{N} = any number
+  if (!/[\p{L}\p{N}]/u.test(term)) {
     return "<b>That search can't be used.</b> Please include at least one letter or number.";
   }
   if (term.length > 100) {

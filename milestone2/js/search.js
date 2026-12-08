@@ -131,9 +131,9 @@ function showBooks(docs) {
       if (book.cover_i > 0) {
         link += "&cover=" + book.cover_i; // backup cover from the search result
       }
-      html += "<h3><span class='number'>" + number + ".</span> <a href='" + link + "'>" + escapeHTML(title) + "</a></h3>";
+      html += "<h2><span class='number'>" + number + ".</span> <a href='" + link + "'>" + escapeHTML(title) + "</a></h2>";
     } else {
-      html += "<h3><span class='number'>" + number + ".</span> " + escapeHTML(title) + "</h3>";
+      html += "<h2><span class='number'>" + number + ".</span> " + escapeHTML(title) + "</h2>";
     }
 
     html += "<p>by " + escapeHTML(authors) + "</p>";

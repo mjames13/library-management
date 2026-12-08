@@ -20,6 +20,16 @@ function selectBook(book, from) {
   markSelected();
   goToDetails();
 
+  // a search result without a Work ID can't be looked up
+  if (!book.id) {
+    showMessage($("#details"), {
+      type: "error",
+      heading: "Sorry, the details for this book are unavailable.",
+      text: "Open Library did not send a Work ID for it."
+    });
+    return;
+  }
+
   // already loaded before: show it from the cache, no new request
   if (d.cache[book.id]) {
     showDetails(book, d.cache[book.id].work, d.cache[book.id].authors);

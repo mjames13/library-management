@@ -27,23 +27,6 @@ Live site: https://mjames13.github.io/library-management/
 - `milestone1/search-results.html` reads `milestone1/openlibrary-search.json` ("modern web" search) and loops through the `docs` array.
 - Both pages use jQuery (`$.getJSON`, `$.each`) with the CSS and JavaScript inside each page.
 
-## Files
-| File | What it does |
-|---|---|
-| `index.html` | The whole app (all tabs) |
-| `milestone1/` | Milestone 1 JSON pages and the two provided JSON files |
-| `milestone2/` | Milestone 2 Open Library API app (Book Search, Book Details, My Bookshelf) |
-| `milestone3/` | Milestone 3 AJAX single-page app (jQuery) |
-| `milestone4/` | Milestone 4 improved single-page app (jQuery AJAX + Mustache.js) |
-| `milestone5/` | Milestone 5 Bootstrap-enhanced responsive single-page app |
-| `css/style.css` | Styles (KSU black and gold) |
-| `js/utils.js` | Small helper functions |
-| `js/api.js` | All Open Library API calls |
-| `js/discover.js` | Discover Books tab |
-| `js/bookshelf.js` | My Bookshelf tab |
-| `js/library.js` | Library Management tab |
-| `js/main.js` | Switching tabs, contact form |
-
 ## Milestone 2: Open Library API Application
 - `milestone2/index.html` - Book Search with 10 results per page and page selection (up to 60 results).
 - `milestone2/book-details.html?id=WORK_ID` - details of one book from the Works API.
@@ -64,6 +47,23 @@ Live site: https://mjames13.github.io/library-management/
 - `milestone5/index.html` - the Milestone 4 app rebuilt with Bootstrap 5.3: collapsible navbar, search form controls, nav pills for Search Results / Science Fiction Books, cards (Grid View) and list groups (List View), Bootstrap pagination, a details modal and a My Bookshelf table.
 - Still uses jQuery AJAX (`js/api.js`) and Mustache.js templates (bottom of `index.html`, rendered by `js/templates.js`).
 - `js/bookshelf.js` shows the saved books (same `myBookshelf` list as the main app) in a responsive Bootstrap table.
+
+## Files
+| File | What it does |
+|---|---|
+| `index.html` | The whole app (all tabs) |
+| `milestone1/` | Milestone 1 JSON pages and the two provided JSON files |
+| `milestone2/` | Milestone 2 Open Library API app (Book Search, Book Details, My Bookshelf) |
+| `milestone3/` | Milestone 3 AJAX single-page app (jQuery) |
+| `milestone4/` | Milestone 4 improved single-page app (jQuery AJAX + Mustache.js) |
+| `milestone5/` | Milestone 5 Bootstrap-enhanced responsive single-page app |
+| `css/style.css` | Styles (KSU black and gold) |
+| `js/utils.js` | Small helper functions |
+| `js/api.js` | All Open Library API calls |
+| `js/discover.js` | Discover Books tab |
+| `js/bookshelf.js` | My Bookshelf tab |
+| `js/library.js` | Library Management tab |
+| `js/main.js` | Switching tabs, contact form |
 
 ## Run it
 Open `index.html` in a browser, or use the GitHub Pages link above. No install needed.

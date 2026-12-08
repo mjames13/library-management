@@ -136,7 +136,7 @@ function renderBookList($list, books, listName) {
 function markSelected() {
   $(".book-select").each(function () {
     var book = bookFromCard($(this));
-    var isSelected = !!book && book.id == state.details.selectedId;
+    var isSelected = !!book && !!book.id && book.id == state.details.selectedId;
     $(this).attr("aria-pressed", isSelected ? "true" : "false");
     $(this).closest(".book-card").toggleClass("selected", isSelected);
   });

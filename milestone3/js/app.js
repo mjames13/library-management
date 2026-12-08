@@ -116,7 +116,7 @@ function markSelected() {
   $(".book-card").each(function () {
     var list = $(this).data("list");
     var book = (list == "search" ? state.search.books : state.collection.books)[$(this).data("index")];
-    $(this).attr("aria-pressed", book && book.id == state.details.selectedId ? "true" : "false");
+    $(this).attr("aria-pressed", book && book.id && book.id == state.details.selectedId ? "true" : "false");
   });
 }
 

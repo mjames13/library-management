@@ -93,6 +93,9 @@ function bookFromShelf(item) {
 
 // Save / Remove button in the details modal
 function toggleShelfBook(book) {
+  if (!book.id) {
+    return;
+  }
   var key = "/works/" + book.id;
   if (findShelfIndex(key) != -1) {
     removeFromShelf(key);
@@ -126,7 +129,7 @@ function updateSaveButton() {
     .text(saved ? "Remove from My Bookshelf" : "Save to My Bookshelf")
     .toggleClass("btn-warning", !saved)
     .toggleClass("btn-outline-danger", saved)
-    .prop("disabled", !book);
+    .prop("disabled", !book || !book.id); // a book without a Work ID can't be saved
 }
 
 // render the table with the bookshelf template (newest first)

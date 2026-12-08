@@ -125,7 +125,7 @@ function renderBookList($list, books, listName) {
 function markSelected() {
   $(".book-card").each(function () {
     var book = bookFromCard($(this));
-    $(this).attr("aria-pressed", book && book.id == state.details.selectedId ? "true" : "false");
+    $(this).attr("aria-pressed", book && book.id && book.id == state.details.selectedId ? "true" : "false");
   });
 }
 

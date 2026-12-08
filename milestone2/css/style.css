@@ -233,10 +233,11 @@ a {
   flex-shrink: 0;
 }
 
-.book-item h3 {
+.book-item h2 {
   margin: 0 0 4px;
   font-size: 18px;
-  font-family: Georgia, serif;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .book-item p {
