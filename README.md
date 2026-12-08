@@ -35,6 +35,7 @@ Live site: https://mjames13.github.io/library-management/
 | `milestone2/` | Milestone 2 Open Library API app (Book Search, Book Details, My Bookshelf) |
 | `milestone3/` | Milestone 3 AJAX single-page app (jQuery) |
 | `milestone4/` | Milestone 4 improved single-page app (jQuery AJAX + Mustache.js) |
+| `milestone5/` | Milestone 5 Bootstrap-enhanced responsive single-page app |
 | `css/style.css` | Styles (KSU black and gold) |
 | `js/utils.js` | Small helper functions |
 | `js/api.js` | All Open Library API calls |
@@ -58,6 +59,11 @@ Live site: https://mjames13.github.io/library-management/
 - `milestone4/index.html` - one page with the search, Search Results and Science Fiction Books tabs, Grid View / List View, pagination (10 per page, up to 50 results) and a shared book details section.
 - The Mustache.js templates are `<script type="text/x-mustache">` blocks at the bottom of `milestone4/index.html` (cover, book card, book list, results line, pagination, message, book details).
 - `js/templates.js` renders the templates, `js/api.js` makes the jQuery AJAX requests, and `js/app.js`, `js/search.js`, `js/details.js` and `js/collection.js` prepare the API data for the templates.
+
+## Milestone 5: Bootstrap-Enhanced Responsive SPA
+- `milestone5/index.html` - the Milestone 4 app rebuilt with Bootstrap 5.3: collapsible navbar, search form controls, nav pills for Search Results / Science Fiction Books, cards (Grid View) and list groups (List View), Bootstrap pagination, a details modal and a My Bookshelf table.
+- Still uses jQuery AJAX (`js/api.js`) and Mustache.js templates (bottom of `index.html`, rendered by `js/templates.js`).
+- `js/bookshelf.js` shows the saved books (same `myBookshelf` list as the main app) in a responsive Bootstrap table.
 
 ## Run it
 Open `index.html` in a browser, or use the GitHub Pages link above. No install needed.
