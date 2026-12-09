@@ -156,7 +156,7 @@ function showDetails(book, work, authors) {
 
   var rating = null;
   if (book.rating && book.ratingCount) {
-    rating = Number(book.rating).toFixed(1) + " out of 5 (" + Number(book.ratingCount).toLocaleString() + " ratings)";
+    rating = Number(book.rating).toFixed(1) + " out of 5 (" + Number(book.ratingCount).toLocaleString() + " rating" + (book.ratingCount == 1 ? "" : "s") + ")";
   }
 
   var html = "<div class='details-box'>";

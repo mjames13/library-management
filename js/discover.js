@@ -227,7 +227,7 @@ function ratingText(average, count) {
     return "<p class='card-rating muted'>No ratings yet</p>";
   }
   return "<p class='card-rating'><span aria-hidden='true'>&#9733;</span> " + Number(average).toFixed(1) +
-    " out of 5 <span class='muted'>(" + Number(count).toLocaleString() + " ratings)</span></p>";
+    " out of 5 <span class='muted'>(" + Number(count).toLocaleString() + " rating" + (count == 1 ? "" : "s") + ")</span></p>";
 }
 
 function availabilityTag(access) {
