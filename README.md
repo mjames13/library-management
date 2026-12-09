@@ -1,22 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=soft&color=231f20&height=200&section=header&text=My%20Library&fontColor=ffc629&fontSize=60&fontAlignY=38&desc=Web%20Development%20Project%20%E2%80%A2%20Kennesaw%20State%20University&descAlignY=60&descSize=16&animation=fadeIn" width="100%" alt="My Library banner">
-
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=700&size=22&duration=2800&pause=900&color=FFC629&background=231F20&center=true&vCenter=true&width=620&height=50&lines=%F0%9F%93%9A+Search+millions+of+real+books;%F0%9F%94%96+Save+books+to+your+bookshelf;%F0%9F%8F%9B%EF%B8%8F+Manage+a+small+library;%F0%9F%9A%80+5+course+milestones+in+one+site" alt="Typing animation">
-
-<br><br>
-
-<a href="https://mjames13.github.io/library-management/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Live_Site-Open_My_Library-ffc629?style=for-the-badge&labelColor=231f20" alt="Live site"></a>
-
-<br><br>
-
-<img src="https://img.shields.io/badge/HTML5-231f20?style=for-the-badge&logo=html5&logoColor=ffc629" alt="HTML5">
-<img src="https://img.shields.io/badge/CSS3-231f20?style=for-the-badge&logo=css&logoColor=ffc629" alt="CSS3">
-<img src="https://img.shields.io/badge/JavaScript-231f20?style=for-the-badge&logo=javascript&logoColor=ffc629" alt="JavaScript">
-<img src="https://img.shields.io/badge/jQuery-231f20?style=for-the-badge&logo=jquery&logoColor=ffc629" alt="jQuery">
-<img src="https://img.shields.io/badge/Mustache.js-231f20?style=for-the-badge&logo=handlebarsdotjs&logoColor=ffc629" alt="Mustache.js">
-<img src="https://img.shields.io/badge/Bootstrap-231f20?style=for-the-badge&logo=bootstrap&logoColor=ffc629" alt="Bootstrap">
-<img src="https://img.shields.io/badge/Open_Library_API-231f20?style=for-the-badge&logo=internetarchive&logoColor=ffc629" alt="Open Library API">
+<a href="https://mjames13.github.io/library-management/"><img src="images/readme-header.svg" width="100%" alt="My Library - web development project by James Chakanyuka, Kennesaw State University. Click to open the live site."></a>
 
 </div>
 
@@ -153,7 +137,5 @@ No install needed. Open `index.html` in a browser, or use the **[live site](http
 **Made by James Chakanyuka** · Kennesaw State University 🖤💛
 
 <sub>Book data and covers from <a href="https://openlibrary.org">Open Library</a></sub>
-
-<img src="https://capsule-render.vercel.app/api?type=wave&color=ffc629&height=90&section=footer" width="100%" alt="footer">
 
 </div>
